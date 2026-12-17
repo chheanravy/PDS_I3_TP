@@ -1,0 +1,1 @@
+Extract this ZIP and open the folder in VS Code or Jupyter. Run All in each notebook. Keep the working directory at this folder. Fill in the actual group member names. The lecturer requires .py scripts and figures; submit notebooks only if accepted.
