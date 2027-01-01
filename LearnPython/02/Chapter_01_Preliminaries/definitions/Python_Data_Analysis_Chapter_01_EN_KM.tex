@@ -1,0 +1,1892 @@
+% !TEX program = xelatex
+% Python for Data Analysis — Chapter 1 / EN–KM
+% Template: user-supplied "Pasted text.txt", adapted to a programming textbook.
+% Compile twice with XeLaTeX. No external image files required.
+\documentclass[12pt,a4paper,oneside,openany]{book}
+
+%%%::::::::::::::::::::::::::::::::::::::::: គែមក្រដាស
+% Retain template's margins; include headers/footers inside them.
+\usepackage[top=1.35cm,bottom=1.35cm,left=1.5cm,right=1.5cm,
+  includeheadfoot,headheight=18pt,headsep=9pt,footskip=24pt]{geometry}
+%%%::::::::::::::::::::::::::::::::::::::::: គណិត និងពណ៌
+% \usepackage{mathpazo} % Optional: enable when Palatino math fonts are installed.
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{lastpage}
+\usepackage{array,booktabs,longtable}
+\usepackage{setspace,needspace}
+\setstretch{1}
+\definecolor{headerblue}{RGB}{0,112,192}
+\definecolor{boxblue}{RGB}{0,112,192}
+\definecolor{lineblue}{RGB}{0,114,188}
+\definecolor{mydarkblue}{HTML}{13244B}
+\definecolor{myblue}{HTML}{005580}
+\definecolor{mygreen}{HTML}{004D00}
+\definecolor{mybrown}{HTML}{8B4513}
+\definecolor{navy}{HTML}{003B82}
+\definecolor{tealDark}{HTML}{004D00}
+\definecolor{codebg}{HTML}{F0F6FC}
+\definecolor{ruleBlue}{HTML}{93B9DC}
+\definecolor{accent}{HTML}{D97706}
+\definecolor{boxcolor}{RGB}{220,220,220}
+\definecolor{arrowGreen}{rgb}{0,0.5,0}
+\definecolor{customBlue}{HTML}{3A75B0}
+\definecolor{dotFill}{HTML}{4A7099}
+\definecolor{dotBorder}{HTML}{2B4C7E}
+\definecolor{blockYellow}{HTML}{F3C318}
+\definecolor{blockBlue}{HTML}{4A86C6}
+\definecolor{blockRed}{HTML}{8B0000}
+\definecolor{blockGreen}{HTML}{335E20}
+\definecolor{lineColor}{HTML}{002040}
+\definecolor{ceilingColor}{HTML}{2A1600}
+
+%%%::::::::::::::::::::::::::::::::::::::::: ពុម្ពអក្សរ English / Khmer
+% Use the template's preferred fonts when installed. Fallbacks allow compilation
+% on systems (including Overleaf) without the original Windows/Khmer OS fonts.
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\newfontfamily\en{Times New Roman}}
+  {\setmainfont{Liberation Serif}\newfontfamily\en{Liberation Serif}}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.86]{DejaVu Sans Mono}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Khmer OS Battambang}
+  {\newfontfamily\khmerfont[Scale=.90,Script=Khmer]{Khmer OS Battambang}}
+  {\IfFontExistsTF{Hanuman}
+    {\newfontfamily\khmerfont[Scale=.96,Script=Khmer]{Hanuman}}
+    {\newfontfamily\khmerfont[Scale=.96,Script=Khmer]{Noto Sans Khmer}}}
+\newcommand{\KH}[1]{{\khmerfont #1}}
+\newcommand{\kbt}{\khmerfont}
+\newcommand{\KhmerNamedFont}[2]{\IfFontExistsTF{#1}{\fontspec[Scale=#2,Script=Khmer]{#1}\selectfont}{\khmerfont}}
+\newcommand{\ko}{\KhmerNamedFont{Khmer OS}{.89}}
+\newcommand{\kpv}{\KhmerNamedFont{Kh Preyveng}{.88}}
+\newcommand{\kos}{\KhmerNamedFont{Khmer OS System}{.84}}
+\newcommand{\kml}{\KhmerNamedFont{Khmer OS Muol Light}{.84}}
+\newcommand{\kbk}{\KhmerNamedFont{Khmer OS Bokor}{1}}
+\newcommand{\ksr}{\KhmerNamedFont{Khmer OS Siemreap}{1.1}}
+\newcommand{\kra}{\KhmerNamedFont{Kh Rayuth HD 39}{.73}}
+\newcommand{\opa}{\KhmerNamedFont{Khmer OS Bokor}{2}}
+\XeTeXlinebreaklocale "km"
+\XeTeXlinebreakskip=0pt plus 1pt minus 1pt
+
+%%%::::::::::::::::::::::::::::::::::::::::: រូបភាព TikZ និង PGFPlots
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes,shapes.geometric,
+  patterns,angles,quotes,backgrounds,shadows,matrix,fit,shadings,
+  decorations.pathmorphing}
+\usepackage{pgfornament}
+\usepackage{tikzpagenodes}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{panel/.style={draw=navy!70,fill=navy!5,rounded corners=3pt,
+  align=center,minimum height=10mm,text width=29mm,font=\small\sffamily},
+  flow/.style={-{Stealth[length=2.3mm]},thick,draw=tealDark},
+  smallpanel/.style={panel,text width=23mm},
+  axislabel/.style={font=\small\sffamily}}
+\newcommand{\StudyLabel}[1]{\tikz[baseline=(lab.base)]\node[rounded corners=1.5pt,
+  draw=blue,fill=blue!8,text=blue,font=\bfseries\small,inner xsep=5pt,inner ysep=3pt](lab){#1};}
+
+%%%::::::::::::::::::::::::::::::::::::::::: ប្រអប់មេរៀន
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\newtcolorbox{studybox}{enhanced,breakable,colback=blue!3,colframe=blue!70,
+  arc=1.5mm,boxrule=.7pt,left=3mm,right=3mm,top=1mm,bottom=1mm}
+\newcommand{\fcPencilA}[3]{\textcolor{#2}{\rule{#1cm}{#3pt}}}
+
+%%%::::::::::::::::::::::::::::::::::::::::: លេខរៀងខ្មែរ
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{multicol}
+\setlistdepth{9}
+\renewlist{enumerate}{enumerate}{9}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=*,itemsep=.1cm,topsep=.1cm}
+\makeatletter
+\def\@khmernum#1{\expandafter\@@khmernum\number#1\@nil}
+\def\@@khmernum#1{\ifx#1\@nil\else\char\numexpr#1+"17E0\relax\expandafter\@@khmernum\fi}
+\def\knum#1{\expandafter\@khmernum\csname c@#1\endcsname}
+\def\khmernumeral#1{\@@khmernum#1\@nil}
+\AddEnumerateCounter{\knum}{\@khmernum}{៩}
+\newcommand{\kalph}[1]{\expandafter\@kalph\csname c@#1\endcsname}
+\newcommand{\@kalph}[1]{\ifcase#1\or ក\or ខ\or គ\or ឃ\or ង\or ច\or ឆ\or ជ\or ឈ\or ញ\or ដ\or ឋ\or ឌ\or ឍ\or ណ\or ត\or ថ\or ទ\or ធ\or ន\or ប\or ផ\or ព\or ភ\or ម\or យ\or រ\or ល\or វ\or ស\or ហ\or ឡ\or អ\fi}
+\AddEnumerateCounter{\kalph}{\@kalph}{ក}
+\let\khmeralpha\kalph
+\let\@khmeralpha\@kalph
+\AddEnumerateCounter{\khmeralpha}{\@khmeralpha}{ក}
+\makeatother
+
+%%%::::::::::::::::::::::::::::::::::::::::: រចនាប័ទ្មលេខរៀងពីគំរូដើម
+\SetEnumitemKey{hexakn}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[regular polygon, regular polygon sides=6, draw=green!60!black, fill=green!10, line width=0.8pt, inner sep=1.8pt]{\color{green!60!black}\kbk\small\knum*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexakl}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[regular polygon, regular polygon sides=6, draw=red, fill=red!10, line width=0.8pt, inner sep=1.8pt]{\color{red}\kbk\small\kalph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexaA}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[regular polygon, regular polygon sides=6, draw=blue, fill=blue!10, line width=0.8pt, inner sep=1.8pt]{\color{blue}\bfseries\small\Alph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexa1}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[regular polygon, regular polygon sides=6, draw=orange, fill=orange!10, line width=0.8pt, inner sep=1.8pt]{\color{orange}\bfseries\small\arabic*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexakn3D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.6ex]\protect\node[regular polygon, regular polygon sides=6, draw=green!40!black, ball color=green!20, line width=0.5pt, inner sep=1.2pt, drop shadow={opacity=0.3, shadow xshift=0.4mm, shadow yshift=-0.4mm}]{\color{green!40!black}\kbk\scriptsize\knum*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexakl3D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.6ex]\protect\node[regular polygon, regular polygon sides=6, draw=red!40!black, ball color=red!15, line width=0.5pt, inner sep=1.2pt, drop shadow={opacity=0.3, shadow xshift=0.4mm, shadow yshift=-0.4mm}]{\color{red!50!black}\kbk\scriptsize\kalph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexaA3D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[regular polygon, regular polygon sides=6, draw=blue!40!black, ball color=blue!15, line width=0.5pt, inner sep=1.2pt, drop shadow={opacity=0.3, shadow xshift=0.4mm, shadow yshift=-0.4mm}]{\color{blue!50!black}\bfseries\scriptsize\Alph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexa13D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[regular polygon, regular polygon sides=6, draw=orange!50!black, ball color=orange!20, line width=0.5pt, inner sep=1.2pt, drop shadow={opacity=0.3, shadow xshift=0.4mm, shadow yshift=-0.4mm}]{\color{orange!50!black}\bfseries\scriptsize\arabic*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{starkn3D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[star, star points=5, star point ratio=2.25, draw=orange!50!black, ball color=orange!30, line width=0.5pt, inner sep=1.0pt, drop shadow={opacity=0.4, shadow xshift=0.5mm, shadow yshift=-0.5mm}]{\color{white}\kbk\scriptsize\knum*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{starkl3D}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[star, star points=5, star point ratio=2.25, draw=purple!50!black, ball color=purple!30, line width=0.5pt, inner sep=1.0pt, drop shadow={opacity=0.4, shadow xshift=0.5mm, shadow yshift=-0.5mm}]{\color{white}\kbk\scriptsize\kalph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{starkn}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[star, star points=5, star point ratio=2.25, fill=orange, inner sep=1.2pt]{\color{white}\kbk\small\knum*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{starkl}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[star, star points=5, star point ratio=2.25, fill=purple, inner sep=1.2pt]{\color{white}\kbk\small\kalph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{starA}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[star, star points=5, star point ratio=2.25, fill=blue, inner sep=1.2pt]{\color{white}\bfseries\small\Alph*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{star1}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[star, star points=5, star point ratio=2.25, fill=red, inner sep=1.2pt]{\color{white}\bfseries\small\arabic*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{Ishadow}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[rectangle,fill=blue!10,draw=blue,line width=0.8pt,inner sep=2.5pt,drop shadow={opacity=0.3,shadow xshift=0.5mm,shadow yshift=-0.5mm}]{\color{blue}\bfseries$\Roman*$};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{knorange}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[circle,fill=orange,inner sep=2.5pt]{\color{white}\kbk\knum*};},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{boxgold}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[rectangle,fill=yellow!60!black,inner sep=3pt,rounded corners=2pt]{\color{white}\bfseries\small\arabic*};},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{star}{leftmargin=*,
+  label={\color{green!60!black}$\bigstar$},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{arrow}{leftmargin=*,
+  label={\color{cyan}$\rightarrow$},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hexa}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[regular polygon,regular polygon sides=6,draw=purple,fill=purple!10,inner sep=1.5pt]{\color{purple}\bfseries\small\arabic*};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{diamond}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[diamond,fill=red,inner sep=1.5pt]{};},
+  labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{dotcirc}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[circle,draw=magenta,dashed,line width=0.8pt,inner sep=2.5pt]{\color{magenta}\bfseries\small\arabic*};},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{check}{leftmargin=*,
+  label={\color{green!70!black}$\checkmark$},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{ribbon}{leftmargin=*,label={\protect\tikz[baseline=-.9ex]\protect\node[rectangle,fill=mydarkblue,text=white,inner sep=3pt]{\small\bfseries\arabic*};},labelsep=.2cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{I}{leftmargin=*,label={\protect\tikz[baseline=-0.9ex]\protect\node[minimum height=.5cm,minimum size=5mm,inner sep=0pt]{$\Roman*.$};},
+ font=\small\sffamily\bfseries,
+labelsep=.1cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{Icirc}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.9ex]\protect\node[circle,fill=blue,inner sep=2pt,text=white]{\small$\Roman*$};},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{knbox}{leftmargin=*,
+  label={\protect\tikz[baseline=-0.7ex]\protect\node[rectangle,fill=magenta!20,draw=magenta,line width=0.8pt,inner sep=2.5pt,rounded corners=1pt]{\color{black}\knum*};},
+  font=\small\kbk,labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{heart}{leftmargin=*,
+  label={\color{red}$\heartsuit$}, % ប្រើរូបបេះដូងពី fontawesome5
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{hand}{leftmargin=*,
+  label={\color{blue}$\Rightarrow$},
+  labelsep=.15cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{1}{leftmargin=*,label={\protect\tikz[baseline=-0.9ex]\protect\node[minimum height=.5cm,minimum size=5mm,inner sep=0pt,text=blue]{$\arabic*.$};},
+ font=\en\small\sffamily\bfseries,
+labelsep=.1cm,topsep=.1cm,itemsep=.1cm}
+
+\SetEnumitemKey{A}{leftmargin=*,
+label={\protect\tikz[baseline=-0.6ex]\protect\node[minimum height=.3cm,minimum size=4mm,inner sep=0pt]{$\Alph*.$};},
+font=\small\bfseries,
+labelsep=.1cm,topsep=.1cm,itemsep=.05cm}
+
+\SetEnumitemKey{a}{leftmargin=*,
+label={\protect\tikz[baseline=-0.6ex]\protect\node[minimum height=.3cm,minimum size=4mm,inner sep=0pt]{$\alph*.$};},
+font=\small\bfseries,
+labelsep=.1cm,topsep=.1cm,itemsep=.05cm}
+
+\SetEnumitemKey{kl}{leftmargin=*,
+label={\protect\tikz[baseline=-0.7ex]\protect\node[minimum height=.3cm,minimum size=4mm,inner sep=0pt]{\kalph*.};},
+font=\small\kbk,
+labelsep=.05cm,topsep=.1cm,itemsep=.05cm}
+
+\SetEnumitemKey{kn}{leftmargin=*,
+label={\protect\tikz[baseline=-0.7ex]\protect\node[minimum height=.3cm,minimum size=4mm,inner sep=0pt]{\knum*\kern-.3em.};},
+font=\small\kbk,
+labelsep=.05cm,topsep=.1cm,itemsep=.05cm}
+
+\SetEnumitemKey{2}{before=\raggedcolumns\setlength{\multicolsep}{\topsep}\begin{multicols}{2},after=\end{multicols}}
+
+\SetEnumitemKey{3}{before=\raggedcolumns\setlength{\multicolsep}{\topsep}\begin{multicols}{3},after=\end{multicols}}
+
+\SetEnumitemKey{4}{before=\raggedcolumns\setlength{\multicolsep}{\topsep}\begin{multicols}{4},after=\end{multicols}}
+
+%%%::::::::::::::::::::::::::::::::::::::::: Python code និង output
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{tealDark},stringstyle=\color{accent!80!black},
+  backgroundcolor=\color{codebg},frame=single,rulecolor=\color{ruleBlue},
+  numbers=left,numberstyle=\tiny\color{blue},numbersep=6pt,xleftmargin=2em,
+  framexleftmargin=1.2em,breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,aboveskip=5pt,belowskip=5pt,tabsize=4}
+\lstdefinestyle{output}{language={},numbers=none,xleftmargin=0pt,framexleftmargin=0pt,
+  backgroundcolor=\color{green!4},basicstyle=\ttfamily\small}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.20}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+%%%::::::::::::::::::::::::::::::::::::::::: បាតកថា
+\usepackage{fancyhdr}
+\newcommand{\StudyPageStyle}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\color{blue}\bfseries Python for Data Analysis}
+  \fancyhead[R]{\small\color{blue}\bfseries Chapter 1}
+  \fancyfoot[L]{\small\color{blue}English / Khmer}
+  \fancyfoot[C]{\small\color{blue}\thepage/\pageref{LastPage}}
+  \fancyfoot[R]{\small\color{blue}by Chhean Ravy}
+  \renewcommand{\headrulewidth}{.7pt}
+  \renewcommand{\footrulewidth}{1pt}}
+\pagestyle{fancy}\StudyPageStyle
+\fancypagestyle{plain}{\StudyPageStyle}
+\renewcommand{\headrule}{{\color{blue}\hrule width\headwidth height\headrulewidth depth0pt}}
+\renewcommand{\footrule}{{\color{blue}\hrule width\headwidth height\footrulewidth depth0pt}}
+
+%%%::::::::::::::::::::::::::::::::::::::::: ចំណងជើងមេរៀន (ជំនួសក្បាលវិញ្ញាសា)
+\usepackage{titletoc}
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{blue}}{\StudyLabel{\thesection}}{.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{navy}}{\thesubsubsection}{.6em}{}
+\titleformat{\chapter}[display]
+  {\huge\bfseries\color{blue}}{\chaptername\ \thechapter}{8pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{15pt}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setcounter{secnumdepth}{3}\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Python for Data Analysis - Chapter 1 EN/KM},
+  pdfauthor={Study guide based on Wes McKinney}}
+\begin{document}
+
+\setcounter{chapter}{1}\thispagestyle{empty}
+\vspace*{15mm}
+{\color{tealDark}\sffamily\Large LEARN PYTHON BY BOOK}\par
+\vspace{6mm}
+{\fontsize{31}{36}\selectfont\sffamily\bfseries\color{navy} Python for Data Analysis}\par
+\vspace{3mm}
+{\Large\sffamily Chapter 1 --- Preliminaries}\par
+\vspace{3mm}
+{\Large\KH{ជំពូកទី ១៖ ចំណេះដឹងត្រៀមដំបូង}}\par
+\begin{center}\color{blue}\pgfornament[width=5cm]{85}\end{center}
+\vspace{7mm}
+\textbf{Based on Wes McKinney, Third Edition (2022)}\par
+Book pages 1--16 | PDF pages 19--34\par
+\vspace{5mm}
+\begin{tikzpicture}[node distance=6mm]
+\node[panel,text width=37mm] (raw) {Raw data};
+\node[panel,text width=37mm,right=of raw] (clean) {Clean and organize};
+\node[panel,text width=37mm,right=of clean] (report) {Analyze and present};
+\draw[flow] (raw)--(clean); \draw[flow] (clean)--(report);
+\end{tikzpicture}
+\vspace{6mm}
+\begin{studybox}
+\textbf{Bilingual learning guide}\par
+English definitions followed immediately by Khmer explanations, annotated Python examples, editable TikZ diagrams, exercises and solutions.\par
+\KH{សៀវភៅជំនួយសិក្សាភាសាអង់គ្លេស និងភាសាខ្មែរ មាននិយមន័យ ការពន្យល់លម្អិត កូដដែលពន្យល់តាមបន្ទាត់ រូបភាពគូសដោយ} TikZ \KH{និងលំហាត់អនុវត្តជាមួយចម្លើយ។}
+\end{studybox}
+\vfill
+\small This is an original teaching guide aligned to Chapter 1, not a verbatim translation. Examples and exercises are added for practice.\par
+\KH{នេះជាឯកសារជំនួយបង្រៀនរៀបចំតាមជំពូកទី} 1 \KH{មិនមែនជាការចម្លងសៀវភៅពាក្យមួយៗទេ។ ឧទាហរណ៍ និងលំហាត់ត្រូវបានបន្ថែមសម្រាប់ការអនុវត្ត។}
+\clearpage
+\tableofcontents
+
+\clearpage\section{What Is This Book About?}
+\noindent{\large\bfseries\color{tealDark}\KH{តើសៀវភៅនេះនិយាយអំពីអ្វី}?}\par\smallskip
+\noindent{\small\color{gray}Book pages 1--2}\par\medskip
+\subsection{Purpose and scope}
+\noindent{\color{tealDark}\bfseries \KH{គោលបំណង និងវិសាលភាព}}\par\smallskip
+
+Data analysis extracts useful information from data by inspecting, cleaning, transforming and interpreting it. This book teaches the Python programming tools needed for that work, rather than a complete course in statistical methodology.\par\vspace{2pt}
+\KH{ការវិភាគទិន្នន័យ គឺជាការពិនិត្យ សម្អាត បម្លែង និងបកស្រាយទិន្នន័យ ដើម្បីទាញយកព័ត៌មានមានប្រយោជន៍។ សៀវភៅនេះផ្តោតលើការសរសេរកូដ} Python \KH{និងឧបករណ៍សម្រាប់ធ្វើការងារទាំងនេះ មិនមែនផ្តោតលើទ្រឹស្តីស្ថិតិទាំងស្រុងទេ។}\par\medskip
+
+Data science is broader: it may include descriptive statistics, modeling, machine learning and deployment. A strong foundation in data wrangling lets you progress to those areas.\par\vspace{2pt}
+Data Science \KH{មានវិសាលភាពធំជាង រួមមានស្ថិតិពណ៌នា ការបង្កើតគំរូ} Machine Learning \KH{និងការដាក់ប្រព័ន្ធឱ្យប្រើប្រាស់។ ដើម្បីបន្តទៅកម្រិតខ្ពស់ ត្រូវចេះរៀបចំ និងគ្រប់គ្រងទិន្នន័យជាមុន។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Data manipulation & Select, rearrange or modify values and records.\par \KH{ជ្រើសរើស រៀបចំ ឬកែប្រែតម្លៃទិន្នន័យ។}\\[3pt]
+Data processing & Convert raw inputs to usable results.\par \KH{បម្លែងទិន្នន័យដើមទៅជាលទ្ធផលដែលអាចប្រើប្រាស់បាន។}\\[3pt]
+Data cleaning & Identify missing, duplicated or inconsistent records and decide how to handle them.\par \KH{ស្វែងរកទិន្នន័យបាត់ ស្ទួន ឬមិនស្របគ្នា ហើយជ្រើសវិធីដោះស្រាយឱ្យបានត្រឹមត្រូវ។}\\[3pt]
+Wrangling / munging & Prepare data in structures suitable for analysis.\par \KH{រៀបចំទិន្នន័យ និងបម្លែងទម្រង់ឱ្យសមស្របសម្រាប់ការវិភាគ។}\\[3pt]
+Data analysis & Compute summaries and interpret patterns to answer a question.\par \KH{គណនាស្ថិតិសង្ខេប និងបកស្រាយលំនាំដើម្បីឆ្លើយសំណួរ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}[node distance=5mm]
+\node[smallpanel] (a) {Collect};
+\node[smallpanel,right=of a] (b) {Clean};
+\node[smallpanel,right=of b] (c) {Transform};
+\node[smallpanel,right=of c] (d) {Analyze};
+\node[smallpanel,right=of d] (e) {Present};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[flow](\x)--(\y);}
+\end{tikzpicture}\par\smallskip{\small\itshape Illustrative data-analysis workflow.}\par{\small \KH{លំដាប់ការងារសម្រាប់វិភាគទិន្នន័យ។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 1} {\bfseries\color{navy}Mean, minimum and maximum}\par
+\begin{lstlisting}[language=Python]
+scores = [80, 90, 75, 95, 85]
+average = sum(scores) / len(scores)
+highest = max(scores)
+lowest = min(scores)
+print(average, highest, lowest)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+85.0 95 75
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} scores = [80,\allowbreak{} 90,\allowbreak{} 75,\allowbreak{} 95,\allowbreak{} 85] & Create a Python list with five scores.\par \KH{បង្កើត} List \KH{ដែលផ្ទុកពិន្ទុសិស្សប្រាំនាក់។}\\[3pt]
+2.\allowbreak{} average = sum(scores) / len(scores) & Divide the total by the number of observations.\par \KH{បូកពិន្ទុទាំងអស់ រួចចែកនឹងចំនួនពិន្ទុ។}\\[3pt]
+3.\allowbreak{} highest = max(scores) & Find the largest value.\par \KH{រកតម្លៃពិន្ទុខ្ពស់បំផុត។}\\[3pt]
+4.\allowbreak{} lowest = min(scores) & Find the smallest value.\par \KH{រកតម្លៃពិន្ទុទាបបំផុត។}\\[3pt]
+5.\allowbreak{} print(average,\allowbreak{} highest,\allowbreak{} lowest) & Print all three results.\par \KH{បង្ហាញលទ្ធផលទាំងបី។}\\[3pt]
+\bottomrule\end{longtable}
+\[\bar{x}=\frac{\sum_{i=1}^{n} x_i}{n}=\frac{80+90+75+95+85}{5}=85.\]
+\subsection{What Kinds of Data?}
+\noindent{\color{tealDark}\bfseries \KH{តើទិន្នន័យមានប្រភេទអ្វីខ្លះ}?}\par\smallskip
+
+Structured data follows a recognizable organization. The book emphasizes tables, numerical arrays, related tables and time series.\par\vspace{2pt}
+\KH{ទិន្នន័យមានរចនាសម្ព័ន្ធ គឺមានទម្រង់ដែលអាចកំណត់បានច្បាស់។ សៀវភៅផ្តោតលើតារាង អារេ តារាងមានទំនាក់ទំនង និងទិន្នន័យតាមពេលវេលា។}\par\medskip
+
+\subsubsection{A. Tabular data}
+\noindent{\color{tealDark}\bfseries \KH{ទិន្នន័យជាតារាង}}\par\smallskip
+
+Rows typically represent observations, and columns represent variables. A table can contain different column types such as integer, text, decimal or date. CSV, TSV, spreadsheets and relational databases are common sources.\par\vspace{2pt}
+\KH{ជួរដេកមួយតំណាងឱ្យការសង្កេត ឬកំណត់ត្រាមួយ។ ជួរឈរនីមួយៗតំណាងឱ្យអថេរ ហើយអាចមានប្រភេទទិន្នន័យខុសគ្នា ដូចជា ចំនួនគត់ អត្ថបទ ទសភាគ ឬកាលបរិច្ឆេទ។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\matrix[matrix of nodes,nodes={draw=ruleBlue,minimum width=24mm,minimum height=8mm,font=\small},row sep=-\pgflinewidth,column sep=-\pgflinewidth,row 1/.style={nodes={fill=navy!13,font=\bfseries\small}},column 2/.style={nodes={fill=tealDark!10}},row 3/.style={nodes={fill=accent!13}}] (m) {
+ID & Name & Age & Score \\
+1 & Dara & 20 & 85.5 \\
+2 & Sokha & 21 & 90.0 \\
+3 & Bopha & 19 & 95.5 \\
+};
+\node[above=6mm of m-1-2,font=\small] (col) {Column / variable};
+\draw[flow] (col)--(m-1-2);
+\node[left=2mm of m-3-1,font=\small,align=right] (row) {Row\\(observation)};
+\draw[flow] (row)--(m-3-1);
+\end{tikzpicture}\par\smallskip{\small\itshape A table has named columns and observations as rows.}\par{\small \KH{តារាងមានជួរឈរដែលមានឈ្មោះ និងជួរដេកជាកំណត់ត្រា។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 2} {\bfseries\color{navy}Create a DataFrame}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+data = {"Name": ["Dara", "Sokha", "Bopha"],
+        "Age": [20, 21, 19],
+        "Score": [85.5, 90.0, 95.5]}
+df = pd.DataFrame(data)
+print(df)
+print(df.shape)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+    Name  Age  Score
+0   Dara   20   85.5
+1  Sokha   21   90.0
+2  Bopha   19   95.5
+(3, 3)
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas with the alias pd.\par \KH{នាំចូល} pandas \KH{ហើយកំណត់ឈ្មោះខ្លី} pd\KH{។}\\[3pt]
+2.\allowbreak{} data = \{"Name": ["Dara",\allowbreak{} "Sokha",\allowbreak{} "Bopha"],\allowbreak{} & Start a dictionary: Name contains text values.\par \KH{ចាប់ផ្តើម} Dictionary \KH{ដោយ} Name \KH{ផ្ទុកឈ្មោះ។}\\[3pt]
+3.\allowbreak{} "Age": [20,\allowbreak{} 21,\allowbreak{} 19],\allowbreak{} & Age stores integer values.\par Age \KH{ផ្ទុកអាយុជាចំនួនគត់។}\\[3pt]
+4.\allowbreak{} "Score": [85.\allowbreak{}5,\allowbreak{} 90.\allowbreak{}0,\allowbreak{} 95.\allowbreak{}5]\} & Score stores decimal values; close the dictionary.\par Score \KH{ផ្ទុកពិន្ទុទសភាគ ហើយបិទ} Dictionary\KH{។}\\[3pt]
+5.\allowbreak{} df = pd.\allowbreak{}DataFrame(data) & Convert the dictionary to a table.\par \KH{បម្លែង} Dictionary \KH{ទៅជាតារាង} DataFrame\KH{។}\\[3pt]
+6.\allowbreak{} print(df) & Show the table and its row index.\par \KH{បង្ហាញតារាង និងលេខ} Index \KH{ជួរដេក។}\\[3pt]
+7.\allowbreak{} print(df.\allowbreak{}shape) & Report the pair (number of rows, number of columns).\par \KH{បង្ហាញចំនួនជួរដេក និងជួរឈរ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsubsection{B. Multidimensional arrays}
+\noindent{\color{tealDark}\bfseries \KH{អារេពហុវិមាត្រ}}\par\smallskip
+
+A one-dimensional array is a vector; a two-dimensional array has rows and columns (a matrix). Higher-dimensional arrays can represent stacks of matrices, images or other numerical data.\par\vspace{2pt}
+\KH{អារេមួយវិមាត្រអាចតំណាងឱ្យវ៉ិចទ័រ។ អារេពីរវិមាត្រមានជួរដេក និងជួរឈរ} (\KH{ម៉ាទ្រីស})\KH{។ អារេវិមាត្រខ្ពស់អាចតំណាងឱ្យសំណុំម៉ាទ្រីស រូបភាព ឬទិន្នន័យលេខផ្សេងទៀត។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\foreach \i/\v in {0/1,1/2,2/3}{\node[draw=tealDark,fill=tealDark!10,minimum size=8mm] at (\i*.8,0) {\v};}
+\node[below=6mm] at (.8,0) {1D: (3,)};
+\foreach \r in {0,1}{\foreach \c in {0,1,2}{\pgfmathtruncatemacro{\v}{3*\r+\c+1}\node[draw=tealDark,fill=tealDark!10,minimum size=8mm] at (4+\c*.8,.4-\r*.8) {\v};}}
+\node[below=6mm] at (4.8,-.4) {2D: (2,3)};
+\foreach \z in {2,1,0}{\foreach \r in {0,1}{\foreach \c in {0,1}{\node[draw=tealDark,fill=tealDark!13,minimum size=7mm] at (8.1+\c*.7+.30*\z,.4-\r*.7+.24*\z) {};}}}
+\node[below=7mm] at (8.6,-.3) {3D: (3,2,2)};
+\end{tikzpicture}\par\smallskip{\small\itshape Vector, matrix and a stack of matrices.}\par{\small \KH{វ៉ិចទ័រ ម៉ាទ្រីស និងសំណុំម៉ាទ្រីស។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 3} {\bfseries\color{navy}Inspect array dimensions}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+a = np.array([1, 2, 3])
+b = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.ndim, b.ndim)
+print(b.shape, b.size)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+1 2
+(2, 3) 6
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import Numerical Python.\par \KH{នាំចូល} NumPy \KH{ដោយប្រើឈ្មោះ} np\KH{។}\\[3pt]
+2.\allowbreak{} a = np.\allowbreak{}array([1,\allowbreak{} 2,\allowbreak{} 3]) & Create a one-dimensional array.\par \KH{បង្កើតអារេមួយវិមាត្រ។}\\[3pt]
+3.\allowbreak{} b = np.\allowbreak{}array([[1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [4,\allowbreak{} 5,\allowbreak{} 6]]) & Create a two-dimensional array with two rows.\par \KH{បង្កើតអារេពីរវិមាត្រដែលមានពីរជួរដេក។}\\[3pt]
+4.\allowbreak{} print(a.\allowbreak{}ndim,\allowbreak{} b.\allowbreak{}ndim) & ndim returns the number of axes.\par ndim \KH{ផ្តល់ចំនួនវិមាត្រ។}\\[3pt]
+5.\allowbreak{} print(b.\allowbreak{}shape,\allowbreak{} b.\allowbreak{}size) & shape gives axis lengths; size gives total elements.\par shape \KH{ផ្តល់ទំហំតាមវិមាត្រ ហើយ} size \KH{ផ្តល់ចំនួនធាតុសរុប។}\\[3pt]
+\bottomrule\end{longtable}
+\subsubsection{C. Related tables}
+\noindent{\color{tealDark}\bfseries \KH{តារាងមានទំនាក់ទំនងគ្នា}}\par\smallskip
+
+A primary key identifies a record uniquely. A foreign key refers to a key of another table. Combining the tables by a common key brings related information together.\par\vspace{2pt}
+Primary Key \KH{សម្គាល់កំណត់ត្រាមួយដោយមិនស្ទួន។} Foreign Key \KH{យោងទៅ} Key \KH{របស់តារាងមួយទៀត។ យើងអាចភ្ជាប់តារាងតាម} Key \KH{ដើម្បីទទួលបានព័ត៌មានរួម។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=45mm] (s) {Students\\ID | Name\\101 | Dara\\102 | Sokha};
+\node[panel,text width=45mm,right=12mm of s] (g) {Scores\\ID | Score\\101 | 85\\102 | 90};
+\node[panel,text width=75mm,below=12mm of $(s.south)!0.5!(g.south)$] (r) {Merged on ID\\101 | Dara | 85\\102 | Sokha | 90};
+\draw[flow] (s.south)--(r.north west); \draw[flow] (g.south)--(r.north east);
+\end{tikzpicture}\par\smallskip{\small\itshape Join related information using the shared ID.}\par{\small \KH{ភ្ជាប់ព័ត៌មានដោយប្រើ} ID \KH{ដូចគ្នា។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 4} {\bfseries\color{navy}Merge two tables}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+students = pd.DataFrame({"ID": [101, 102], "Name": ["Dara", "Sokha"]})
+scores = pd.DataFrame({"ID": [101, 102], "Score": [85, 90]})
+result = pd.merge(students, scores, on="ID")
+print(result)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+    ID   Name  Score
+0  101   Dara     85
+1  102  Sokha     90
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+2.\allowbreak{} students = pd.\allowbreak{}DataFrame(\{"ID": [101,\allowbreak{} 102],\allowbreak{} "Name": ["Dara",\allowbreak{} "Sokha"]\}) & Create the student table.\par \KH{បង្កើតតារាងសិស្សដែលមាន} ID \KH{និងឈ្មោះ។}\\[3pt]
+3.\allowbreak{} scores = pd.\allowbreak{}DataFrame(\{"ID": [101,\allowbreak{} 102],\allowbreak{} "Score": [85,\allowbreak{} 90]\}) & Create the scores table.\par \KH{បង្កើតតារាងពិន្ទុដែលមាន} ID \KH{ដូចគ្នា។}\\[3pt]
+4.\allowbreak{} result = pd.\allowbreak{}merge(students,\allowbreak{} scores,\allowbreak{} on="ID") & Perform an inner merge on ID by default.\par \KH{ភ្ជាប់តារាងទាំងពីរតាម} ID \KH{ដោយយកតែ} Key \KH{ដែលមានក្នុងតារាងទាំងពីរ។}\\[3pt]
+5.\allowbreak{} print(result) & Print the combined table.\par \KH{បង្ហាញតារាងដែលបានភ្ជាប់។}\\[3pt]
+\bottomrule\end{longtable}
+\subsubsection{D. Time series}
+\noindent{\color{tealDark}\bfseries \KH{ទិន្នន័យតាមពេលវេលា}}\par\smallskip
+
+Time series associate observations with timestamps. Regular time series use equal intervals, while irregular series may be recorded at unequal intervals.\par\vspace{2pt}
+Time Series \KH{ភ្ជាប់តម្លៃនីមួយៗទៅនឹងពេលវេលា។ បើចន្លោះពេលស្មើគ្នា ហៅថា} Regular \KH{បើចន្លោះពេលមិនស្មើគ្នា ហៅថា} Irregular\KH{។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\draw[gray,thick] (0,1)--(12,1); \draw[gray,thick] (0,-.3)--(12,-.3);
+\foreach \i in {0,1,2,3,4}{\fill[tealDark] (1+2.5*\i,1) circle(2.5pt);}
+\foreach \x in {1,2,5,7,11}{\fill[accent] (\x,-.3) circle(2.5pt);}
+\node[above] at (6,1) {Even intervals};\node[below] at (6,-.3) {Uneven intervals};
+\end{tikzpicture}\par\smallskip{\small\itshape Timestamp spacing can be regular or irregular.}\par{\small \KH{ចន្លោះពេលអាចស្មើគ្នា ឬមិនស្មើគ្នា។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 5} {\bfseries\color{navy}Monthly sales}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+dates = pd.date_range("2026-01-01", periods=6, freq="MS")
+sales = [1000, 1500, 1300, 2100, 1900, 2800]
+ts = pd.Series(sales, index=dates)
+print(ts)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+2026-01-01    1000
+2026-02-01    1500
+2026-03-01    1300
+2026-04-01    2100
+2026-05-01    1900
+2026-06-01    2800
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+2.\allowbreak{} dates = pd.\allowbreak{}date\_range("2026-01-01",\allowbreak{} periods=6,\allowbreak{} freq="MS") & Generate six month-start dates beginning in January.\par \KH{បង្កើតកាលបរិច្ឆេទដើមខែចំនួនប្រាំមួយ ចាប់ពីខែមករា។}\\[3pt]
+3.\allowbreak{} sales = [1000,\allowbreak{} 1500,\allowbreak{} 1300,\allowbreak{} 2100,\allowbreak{} 1900,\allowbreak{} 2800] & Store monthly sales values in order.\par \KH{ផ្ទុកចំណូលប្រចាំខែតាមលំដាប់។}\\[3pt]
+4.\allowbreak{} ts = pd.\allowbreak{}Series(sales,\allowbreak{} index=dates) & Associate each sale with its corresponding date.\par \KH{ភ្ជាប់ចំណូលនីមួយៗជាមួយកាលបរិច្ឆេទដែលត្រូវគ្នា។}\\[3pt]
+5.\allowbreak{} print(ts) & Display the labeled time series.\par \KH{បង្ហាញទិន្នន័យតាមកាលបរិច្ឆេទ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=12.5cm,height=5cm,xlabel=Month,ylabel=Sales,xtick={1,2,3,4,5,6},xticklabels={Jan,Feb,Mar,Apr,May,Jun},ymin=0,ymajorgrids,axis lines=left]
+\addplot[tealDark,thick,mark=*] coordinates{(1,1000)(2,1500)(3,1300)(4,2100)(5,1900)(6,2800)};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Monthly sales over six periods.}\par{\small \KH{ចំណូលប្រចាំខែរយៈពេលប្រាំមួយខែ។}}\end{minipage}\end{center}
+\subsubsection{E. Feature extraction and unstructured data}
+\noindent{\color{tealDark}\bfseries \KH{ការទាញយកលក្ខណៈសំខាន់ពីទិន្នន័យ}}\par\smallskip
+
+Not all raw data is already tabular. Feature extraction converts selected characteristics into structured numerical or categorical information. For example, word frequencies can be used as features in sentiment analysis.\par\vspace{2pt}
+\KH{ទិន្នន័យដើមខ្លះមិនមានទម្រង់ជាតារាងទេ ដូចជា អត្ថបទ រូបភាព និងសំឡេង។} Feature Extraction \KH{ទាញយកលក្ខណៈសំខាន់ៗទៅជាទិន្នន័យមានរចនាសម្ព័ន្ធ។ ឧទាហរណ៍ រាប់ប្រេកង់ពាក្យសម្រាប់វិភាគមតិវិជ្ជមាន អវិជ្ជមាន ឬអព្យាក្រឹត។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 6} {\bfseries\color{navy}Word frequency}\par
+\begin{lstlisting}[language=Python]
+from collections import Counter
+text = "python data python science data python"
+words = text.split()
+frequency = Counter(words)
+print(frequency)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+Counter({'python': 3, 'data': 2, 'science': 1})
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from collections import Counter & Import the standard-library Counter class.\par \KH{នាំចូល} Counter \KH{ដែលមានក្នុង} Python Standard Library\KH{។}\\[3pt]
+2.\allowbreak{} text = "python data python science data python" & Store the example text as a string.\par \KH{ផ្ទុកអត្ថបទឧទាហរណ៍ជា} String\KH{។}\\[3pt]
+3.\allowbreak{} words = text.\allowbreak{}split() & Split text at whitespace into a list of words.\par \KH{បំបែកអត្ថបទតាមចន្លោះទៅជា} List \KH{នៃពាក្យ។}\\[3pt]
+4.\allowbreak{} frequency = Counter(words) & Count occurrences of each word.\par \KH{រាប់ចំនួនដងដែលពាក្យនីមួយៗលេចឡើង។}\\[3pt]
+5.\allowbreak{} print(frequency) & Display the frequency table in dictionary-like form.\par \KH{បង្ហាញប្រេកង់ពាក្យជាទម្រង់ស្រដៀង} Dictionary\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\clearpage\section{Why Python for Data Analysis?}
+\noindent{\large\bfseries\color{tealDark}\KH{ហេតុអ្វីបានជាប្រើ} Python \KH{សម្រាប់វិភាគទិន្នន័យ}?}\par\smallskip
+\noindent{\small\color{gray}Book pages 2--4}\par\medskip
+\subsection{Python as a general-purpose language}
+\noindent{\color{tealDark}\bfseries Python \KH{ជាភាសាសរសេរកម្មវិធីទូទៅ}}\par\smallskip
+
+Python appeared in 1991. Its readable syntax, interactive development and open-source ecosystem support data analysis, scientific computing, automation, web applications and production software. A script can automate repeated work; however, Python is not limited to small scripts.\par\vspace{2pt}
+Python \KH{លេចឡើងនៅឆ្នាំ} 1991\KH{។ ទម្រង់កូដងាយអាន បរិស្ថានសរសេរកូដអន្តរកម្ម និងសហគមន៍} Open Source \KH{ធ្វើឱ្យវាមានប្រយោជន៍សម្រាប់វិភាគទិន្នន័យ គណនាវិទ្យាសាស្ត្រ ស្វ័យប្រវត្តិកម្ម} Web \KH{និងកម្មវិធីធំៗ។} Script \KH{អាចធ្វើការងារដដែលៗដោយស្វ័យប្រវត្តិ ប៉ុន្តែ} Python \KH{មិនកំណត់ត្រឹម} Script \KH{តូចៗទេ។}\par\medskip
+
+Python is often described as interpreted. In CPython, source code is compiled to bytecode, which the interpreter executes. A programmer need not manually compile a standalone executable for ordinary scripts.\par\vspace{2pt}
+Python \KH{ជាទូទៅត្រូវបានចាត់ទុកថាជាភាសាបកស្រាយ។} CPython \KH{បម្លែងកូដដើមទៅជា} Bytecode \KH{រួច} Interpreter \KH{ដំណើរការវា។ អ្នកសរសេរកម្មវិធីមិនចាំបាច់បង្កើតឯកសារអាចដំណើរការដាច់ដោយឡែកជាមុនទេ។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}[node distance=7mm]
+\node[panel] (a){Source code\\(.py)};
+\node[panel,right=of a] (b){Bytecode};
+\node[panel,right=of b] (c){CPython\\interpreter};
+\node[panel,right=of c] (d){Output};
+\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(d);
+\end{tikzpicture}\par\smallskip{\small\itshape Simplified CPython execution.}\par{\small \KH{ដំណើរការកូដ} Python \KH{ក្នុង} CPython\KH{។}}\end{minipage}\end{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Python & General programming, data analysis, automation and ML.\par \KH{ការសរសេរកម្មវិធីទូទៅ វិភាគទិន្នន័យ និងស្វ័យប្រវត្តិកម្ម។}\\[3pt]
+R & Statistical computing and research.\par \KH{គណនាស្ថិតិ និងការស្រាវជ្រាវ។}\\[3pt]
+MATLAB & Numerical computing and engineering.\par \KH{គណនាលេខ និងវិស្វកម្ម។}\\[3pt]
+SAS / Stata & Statistical and business or econometric analysis.\par \KH{វិភាគស្ថិតិ អាជីវកម្ម និងសេដ្ឋកិច្ច។}\\[3pt]
+Excel & Spreadsheets, calculations and tables.\par \KH{តារាង គណនា និងវិភាគទិន្នន័យ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Python as Glue}
+\noindent{\color{tealDark}\bfseries Python \KH{ជាភាសាសម្រាប់ភ្ជាប់កម្មវិធី}}\par\smallskip
+
+Python can coordinate code implemented in C, C++, Fortran and other languages. Optimized native libraries can perform computationally expensive operations while Python handles data preparation and orchestration.\par\vspace{2pt}
+Python \KH{អាចប្រើជាភាសាភ្ជាប់កម្មវិធីដែលសរសេរដោយ} C, C++ \KH{និង} Fortran\KH{។} Libraries \KH{ដែលបានធ្វើឱ្យលឿនអាចអនុវត្តការគណនាធ្ងន់ៗ ខណៈ} Python \KH{គ្រប់គ្រងទិន្នន័យ និងលំដាប់ការងារ។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=55mm] (p) {Python interface / glue code};
+\node[panel,below left=11mm and 16mm of p] (c){C};
+\node[panel,below=11mm of p] (cpp){C++};
+\node[panel,below right=11mm and 16mm of p] (f){Fortran};
+\foreach \x in {c,cpp,f}{\draw[flow](p.south)--(\x.north);}
+\end{tikzpicture}\par\smallskip{\small\itshape Python can expose optimized native functionality.}\par{\small Python \KH{អាចហៅមុខងារដែលបានធ្វើឱ្យលឿនក្នុងភាសាផ្សេងៗ។}}\end{minipage}\end{center}
+A bottleneck is the part of a program that dominates runtime. Measure performance before optimizing. Vectorization expresses operations over entire arrays and delegates work to optimized routines rather than writing a Python loop.\par\vspace{2pt}
+Bottleneck \KH{គឺជាផ្នែកដែលចំណាយពេលដំណើរការច្រើនជាងគេ។ ត្រូវវាស់ប្រសិទ្ធភាពជាមុន។} Vectorization \KH{គឺធ្វើប្រមាណវិធីលើអារេទាំងមូលដោយឱ្យ} Library \KH{គ្រប់គ្រងការគណនា ជំនួសការសរសេរ} Loop \KH{ដោយផ្ទាល់។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 7} {\bfseries\color{navy}Pure Python versus NumPy}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+numbers = [1, 2, 3, 4, 5]
+result = []
+for x in numbers:
+    result.append(x * 2)
+print(result)
+arr = np.array(numbers)
+print(arr * 2)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[2, 4, 6, 8, 10]
+[ 2  4  6  8 10]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy for the second approach.\par \KH{នាំចូល} NumPy \KH{សម្រាប់វិធីទីពីរ។}\\[3pt]
+2.\allowbreak{} numbers = [1,\allowbreak{} 2,\allowbreak{} 3,\allowbreak{} 4,\allowbreak{} 5] & Create the original list.\par \KH{បង្កើត} List \KH{ដើម។}\\[3pt]
+3.\allowbreak{} result = [] & Prepare an empty output list.\par \KH{បង្កើត} List \KH{ទទេសម្រាប់ទទួលលទ្ធផល។}\\[3pt]
+4.\allowbreak{} for x in numbers: & Loop over every number.\par \KH{ធ្វើ} Loop \KH{លើលេខនីមួយៗ។}\\[3pt]
+5.\allowbreak{} result.\allowbreak{}append(x * 2) & Multiply the current value by 2 and append it.\par \KH{គុណតម្លៃបច្ចុប្បន្ននឹងពីរ ហើយបន្ថែមទៅ} List\KH{។}\\[3pt]
+6.\allowbreak{} print(result) & Show the loop result.\par \KH{បង្ហាញលទ្ធផលពី} Loop\KH{។}\\[3pt]
+7.\allowbreak{} arr = np.\allowbreak{}array(numbers) & Convert the list into an ndarray.\par \KH{បម្លែង} List \KH{ទៅជា} NumPy Array\KH{។}\\[3pt]
+8.\allowbreak{} print(arr * 2) & Multiply all elements using vectorized arithmetic.\par \KH{គុណធាតុទាំងអស់ដោយប្រើ} Vectorization\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Solving the Two-Language Problem}
+\noindent{\color{tealDark}\bfseries \KH{ការដោះស្រាយបញ្ហាភាសាពីរ}}\par\smallskip
+
+Research and prototypes are sometimes written in R or SAS, then rewritten into Java, C\# or C++ for deployment. Python can support both research and production, reducing translation work, divergent environments and duplicated maintenance.\par\vspace{2pt}
+\KH{ក្រុមស្រាវជ្រាវខ្លះសរសេរគំរូដោយ} R \KH{ឬ} SAS \KH{បន្ទាប់មកត្រូវសរសេរឡើងវិញជា} Java, C\# \KH{ឬ} C++ \KH{ដើម្បីដាក់ឱ្យប្រើប្រាស់។} Python \KH{អាចគាំទ្រទាំងការស្រាវជ្រាវ និងកម្មវិធីជាក់ស្តែង ដូច្នេះកាត់បន្ថយការសរសេរកូដឡើងវិញ និងការថែទាំបរិស្ថានច្រើន។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=38mm] (a) {Research\\R / SAS};
+\node[panel,text width=32mm,right=7mm of a,fill=accent!10] (b) {Rewrite};
+\node[panel,text width=38mm,right=7mm of b] (c) {Production\\Java / C++};
+\node[panel,below=9mm of a,text width=38mm] (d) {Research\\Python};
+\node[panel,below=9mm of b,text width=32mm,fill=tealDark!10] (e) {Integrate};
+\node[panel,below=9mm of c,text width=38mm] (f) {Production\\Python};
+\foreach \x/\y in {a/b,b/c,d/e,e/f}{\draw[flow](\x)--(\y);}
+\end{tikzpicture}\par\smallskip{\small\itshape Two-language and single-language approaches.}\par{\small \KH{ប្រៀបធៀបការប្រើភាសាពីរ និងភាសាតែមួយ។}}\end{minipage}\end{center}
+Julia is another language designed for scientific computation. JIT (just-in-time) compilation, such as Numba, compiles supported Python numerical operations into machine code during execution. The first call may include compilation overhead.\par\vspace{2pt}
+Julia \KH{ជាភាសាមួយសម្រាប់គណនាវិទ្យាសាស្ត្រ។} JIT \KH{ដូចជា} Numba \KH{ចងក្រងប្រមាណវិធីដែលគាំទ្រទៅជា} Machine Code \KH{នៅពេលកម្មវិធីដំណើរការ។ ការហៅ} Function \KH{លើកដំបូងអាចចំណាយពេលចងក្រងបន្ថែម។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 8} {\bfseries\color{navy}JIT compilation}\par
+\begin{lstlisting}[language=Python]
+from numba import njit
+@njit
+def calculate_sum(n):
+    total = 0
+    for i in range(n):
+        total += i
+    return total
+print(calculate_sum(1000))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+499500
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from numba import njit & Import Numba’s compilation decorator.\par \KH{នាំចូល} Decorator \KH{សម្រាប់ចងក្រងកូដពី} Numba\KH{។}\\[3pt]
+2.\allowbreak{} @njit & Ask Numba to compile the function below.\par \KH{ប្រាប់} Numba \KH{ឱ្យចងក្រង} Function \KH{ខាងក្រោម។}\\[3pt]
+3.\allowbreak{} def calculate\_sum(n): & Define a function with input n.\par \KH{កំណត់} Function \KH{មាន} Parameter n\KH{។}\\[3pt]
+4.\allowbreak{} total = 0 & Initialize the running total.\par \KH{កំណត់តម្លៃសរុបដំបូងស្មើសូន្យ។}\\[3pt]
+5.\allowbreak{} for i in range(n): & Iterate through integers from 0 to n-1.\par \KH{ធ្វើ} Loop \KH{លើចំនួនគត់ពី} 0 \KH{ដល់} n-1\KH{។}\\[3pt]
+6.\allowbreak{} total += i & Accumulate the current integer.\par \KH{បូកលេខបច្ចុប្បន្នចូលក្នុងតម្លៃសរុប។}\\[3pt]
+7.\allowbreak{} return total & Return the sum to the caller.\par \KH{បញ្ជូនផលបូកត្រឡប់ទៅអ្នកហៅ។}\\[3pt]
+8.\allowbreak{} print(calculate\_sum(1000)) & Run and display the sum for 1000 terms.\par \KH{ហៅ} Function \KH{សម្រាប់ចំនួនមួយពាន់ធាតុ និងបង្ហាញលទ្ធផល។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Why Not Python?}
+\noindent{\color{tealDark}\bfseries \KH{តើ} Python \KH{មានដែនកំណត់អ្វីខ្លះ}?}\par\smallskip
+
+Pure Python loops may be slower than optimized native code. In low-latency systems or workloads with demanding resource limits, C/C++ or other implementations may be appropriate. Compare programmer time (writing, testing, maintaining) with CPU time (computation).\par\vspace{2pt}
+Loop \KH{សុទ្ធក្នុង} Python \KH{អាចយឺតជាងកូដ} Native \KH{ដែលបានធ្វើឱ្យលឿន។ ប្រព័ន្ធត្រូវការឆ្លើយតបភ្លាមៗ ឬកំណត់ធនធានតឹងរ៉ឹង អាចត្រូវការភាសាកម្រិតទាបផ្សេងទៀត។ ត្រូវថ្លឹងថ្លែងរវាងពេលវេលាអ្នកសរសេរកម្មវិធី និងពេលវេលា} CPU\KH{។}\par\medskip
+
+The Global Interpreter Lock (GIL) in traditional GIL-enabled CPython restricts Python bytecode execution to one thread at a time within an interpreter. This can limit CPU-bound multithreading, but native extensions can release the GIL and execute in parallel. I/O-bound threads may still be useful.\par\vspace{2pt}
+Global Interpreter Lock (GIL) \KH{ក្នុង} CPython \KH{ដែលប្រើ} GIL \KH{កំណត់ឱ្យ} Thread \KH{មួយដំណើរការ} Python Bytecode \KH{ក្នុងពេលតែមួយក្នុង} Interpreter\KH{។ វាអាចកំណត់ការគណនាប្រើ} CPU \KH{ច្រើន ប៉ុន្តែ} Native Extensions \KH{អាចដោះលែង} GIL \KH{ហើយដំណើរការស្របគ្នា។} Thread \KH{នៅតែមានប្រយោជន៍សម្រាប់ការងាររង់ចាំ} I/O\KH{។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[smallpanel] (a) {Thread 1};
+\node[smallpanel,right=5mm of a] (b) {Thread 2};
+\node[smallpanel,right=5mm of b] (c) {Thread 3};
+\node[panel,below=9mm of b,fill=accent!12] (g) {GIL};
+\node[panel,below=8mm of g,text width=65mm] (p){Python bytecode execution};
+\foreach \x in {a,b,c}{\draw[flow](\x.south)--(g.north);}
+\draw[flow](g)--(p);
+\end{tikzpicture}\par\smallskip{\small\itshape Conceptual diagram of GIL-enabled CPython.}\par{\small \KH{គំនូរបង្ហាញ} GIL \KH{ក្នុង} CPython \KH{បែបប្រពៃណី។}}\end{minipage}\end{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+CPU-bound & Most time is spent calculating, e.g., numerical simulation.\par \KH{ចំណាយពេលភាគច្រើនក្នុងការគណនា ដូចជា} Simulation\KH{។}\\[3pt]
+I/O-bound & Most time is spent waiting for input/output, e.g., network or disk.\par \KH{ចំណាយពេលភាគច្រើនរង់ចាំទិន្នន័យបញ្ចូល ឬបញ្ចេញ ដូចជា} Network \KH{និង} Disk\KH{។}\\[3pt]
+Parallel options & Native extensions, separate processes, or distributed systems may help.\par \KH{អាចប្រើ} Native Extensions, Multiprocessing \KH{ឬប្រព័ន្ធ} Distributed\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{studybox}
+Version context: the textbook uses Python 3.10. GIL behavior depends on implementation and build; it is not a limitation of every Python implementation.\par\vspace{2pt}
+\KH{សៀវភៅប្រើ} Python 3.10\KH{។ ឥរិយាបថ} GIL \KH{អាស្រ័យលើ} Implementation \KH{និង} Build \KH{ដូច្នេះមិនមែន} Python \KH{គ្រប់ប្រភេទសុទ្ធតែមានដែនកំណត់នេះទេ។}\par\medskip
+
+\end{studybox}
+\clearpage\section{Essential Python Libraries}
+\noindent{\large\bfseries\color{tealDark}Libraries \KH{សំខាន់ៗសម្រាប់វិភាគទិន្នន័យ}}\par\smallskip
+\noindent{\small\color{gray}Book pages 4--9}\par\medskip
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=90mm,fill=tealDark!12] (p){Python data ecosystem};
+\node[smallpanel,below=8mm of p,xshift=-5.3cm] (a){NumPy\\Arrays};
+\node[smallpanel,right=4mm of a] (b){pandas\\Tables};
+\node[smallpanel,right=4mm of b] (c){matplotlib\\Plots};
+\node[smallpanel,right=4mm of c] (d){SciPy\\Science};
+\node[panel,below=8mm of b,text width=33mm] (e){scikit-learn\\Prediction};
+\node[panel,right=5mm of e,text width=33mm] (f){statsmodels\\Inference};
+\node[panel,below=8mm of $(e.south)!0.5!(f.south)$,text width=75mm] (g){IPython / Jupyter: interactive work};
+\foreach \x in {a,b,c,d}{\draw[flow](p.south)--(\x.north);}
+\end{tikzpicture}\par\smallskip{\small\itshape Major tools and their roles.}\par{\small \KH{ឧបករណ៍ធំៗ និងតួនាទីរបស់វា។}}\end{minipage}\end{center}
+\subsection{NumPy (Numerical Python)}
+\noindent{\color{tealDark}\bfseries NumPy \KH{សម្រាប់ការគណនាលេខ}}\par\smallskip
+
+NumPy supplies the ndarray, a homogeneous multidimensional array with efficient memory representation and vectorized operations. It provides linear algebra, Fourier transforms, random number generation, array file input/output and a C API.\par\vspace{2pt}
+NumPy \KH{ផ្តល់} ndarray \KH{ដែលជាអារេពហុវិមាត្រផ្ទុកធាតុតាមប្រភេទទិន្នន័យថេរ និងអាចគណនាលើធាតុទាំងមូល។ វាផ្តល់ការគណនាម៉ាទ្រីស} Fourier Transform \KH{លេខចៃដន្យ ការអានសរសេរឯកសារ} Array \KH{និង} C API\KH{។}\par\medskip
+
+Other numerical libraries exchange data through NumPy arrays. When data types and memory layouts permit, native code can work with the underlying memory without copying the entire array.\par\vspace{2pt}
+Libraries \KH{គណនាផ្សេងៗអាចផ្ទេរទិន្នន័យតាម} NumPy Array\KH{។ ពេល} Data Type \KH{និងទម្រង់} Memory \KH{សមស្រប កូដ} Native \KH{អាចប្រើ} Memory \KH{ដើមដោយមិនចម្លងអារេទាំងមូល។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 9} {\bfseries\color{navy}Element-wise arithmetic}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[11 22 33]
+[ 9 18 27]
+[10 40 90]
+[10. 10. 10.]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} a = np.\allowbreak{}array([10,\allowbreak{} 20,\allowbreak{} 30]) & Create the first array.\par \KH{បង្កើតអារេទីមួយ។}\\[3pt]
+3.\allowbreak{} b = np.\allowbreak{}array([1,\allowbreak{} 2,\allowbreak{} 3]) & Create the second array, with the same shape.\par \KH{បង្កើតអារេទីពីរដែលមាន} Shape \KH{ដូចគ្នា។}\\[3pt]
+4.\allowbreak{} print(a + b) & Add corresponding elements.\par \KH{បូកធាតុតាមទីតាំងដែលត្រូវគ្នា។}\\[3pt]
+5.\allowbreak{} print(a - b) & Subtract corresponding elements.\par \KH{ដកធាតុតាមទីតាំង។}\\[3pt]
+6.\allowbreak{} print(a * b) & Multiply corresponding elements.\par \KH{គុណធាតុតាមទីតាំង មិនមែនគុណម៉ាទ្រីសទេ។}\\[3pt]
+7.\allowbreak{} print(a / b) & Divide corresponding elements.\par \KH{ចែកធាតុតាមទីតាំង។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\foreach \i/\a/\b/\c in {0/10/1/11,1/20/2/22,2/30/3/33}{
+\node[draw=ruleBlue,fill=navy!7,minimum width=11mm,minimum height=8mm] (a\i) at (\i*1.1,1.6){\a};
+\node[draw=ruleBlue,fill=navy!7,minimum width=11mm,minimum height=8mm] (b\i) at (\i*1.1,.5){\b};
+\node[draw=tealDark,fill=tealDark!10,minimum width=11mm,minimum height=8mm] at (\i*1.1,-.8){\c};
+}
+\node[left] at (-.55,1.6){A}; \node[left] at (-.55,.5){B}; \node[left] at (-.55,-.8){A+B};
+\draw[thick] (-.55,-.18)--(2.75,-.18);
+\end{tikzpicture}\par\smallskip{\small\itshape Element-wise addition matches array positions.}\par{\small \KH{ការបូកធាតុតាមទីតាំងរបស់អារេ។}}\end{minipage}\end{center}
+\begin{studybox}
+Python list multiplication repeats the list; NumPy array multiplication scales elements: [1,2,3]*2 gives [1,2,3,1,2,3], while np.array([1,2,3])*2 gives [2,4,6].\par\vspace{2pt}
+List \KH{គុណនឹង} 2 \KH{មានន័យថាចម្លង} List \KH{ពីរដង។} NumPy Array \KH{គុណនឹង} 2 \KH{មានន័យថាគុណធាតុនីមួយៗនឹងពីរ។}\par\medskip
+
+\end{studybox}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 10} {\bfseries\color{navy}Matrix multiplication}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A @ B)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[[19 22]
+ [43 50]]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} A = np.\allowbreak{}array([[1,\allowbreak{} 2],\allowbreak{} [3,\allowbreak{} 4]]) & Create matrix A with shape (2,2).\par \KH{បង្កើតម៉ាទ្រីស} A \KH{ទំហំ} 2 \KH{គុណ} 2\KH{។}\\[3pt]
+3.\allowbreak{} B = np.\allowbreak{}array([[5,\allowbreak{} 6],\allowbreak{} [7,\allowbreak{} 8]]) & Create matrix B with shape (2,2).\par \KH{បង្កើតម៉ាទ្រីស} B \KH{ទំហំ} 2 \KH{គុណ} 2\KH{។}\\[3pt]
+4.\allowbreak{} print(A @ B) & Use @ to compute the matrix product.\par \KH{ប្រើ} @ \KH{ដើម្បីគុណម៉ាទ្រីស មិនមែនគុណធាតុផ្ទាល់ទេ។}\\[3pt]
+\bottomrule\end{longtable}
+\[AB=\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}5&6\\7&8\end{pmatrix}=\begin{pmatrix}19&22\\43&50\end{pmatrix}.\]
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 11} {\bfseries\color{navy}Random generation and array storage}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+rng = np.random.default_rng(42)
+a = rng.integers(1, 10, size=5)
+np.save("data.npy", a)
+b = np.load("data.npy")
+print(np.array_equal(a, b))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+True
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} rng = np.\allowbreak{}random.\allowbreak{}default\_rng(42) & Make a reproducible generator using seed 42.\par \KH{បង្កើត} Random Generator \KH{ដោយប្រើ} Seed 42 \KH{ដើម្បីអាចពិសោធន៍ឡើងវិញ។}\\[3pt]
+3.\allowbreak{} a = rng.\allowbreak{}integers(1,\allowbreak{} 10,\allowbreak{} size=5) & Generate five integers from 1 through 9; upper bound is excluded.\par \KH{បង្កើតចំនួនគត់ប្រាំតម្លៃពី} 1 \KH{ដល់} 9 \KH{មិនរាប់បញ្ចូល} 10\KH{។}\\[3pt]
+4.\allowbreak{} np.\allowbreak{}save("data.\allowbreak{}npy",\allowbreak{} a) & Save the array to a local NPY file.\par \KH{រក្សាទុកអារេទៅឯកសារ} NPY\KH{។}\\[3pt]
+5.\allowbreak{} b = np.\allowbreak{}load("data.\allowbreak{}npy") & Load the stored array.\par \KH{អានអារេពីឯកសារវិញ។}\\[3pt]
+6.\allowbreak{} print(np.\allowbreak{}array\_equal(a,\allowbreak{} b)) & Check that the contents match.\par \KH{ពិនិត្យថាអារេទាំងពីរមានតម្លៃដូចគ្នា។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 12} {\bfseries\color{navy}Fourier transform}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+signal = np.array([0, 1, 0, -1])
+frequency = np.fft.fft(signal)
+print(frequency)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[0.+0.j 0.-2.j 0.+0.j 0.+2.j]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} signal = np.\allowbreak{}array([0,\allowbreak{} 1,\allowbreak{} 0,\allowbreak{} -1]) & Represent a sampled signal as an array.\par \KH{តំណាងឱ្យ} Signal \KH{ជាអារេនៃតម្លៃដែលបានវាស់។}\\[3pt]
+3.\allowbreak{} frequency = np.\allowbreak{}fft.\allowbreak{}fft(signal) & Compute discrete Fourier transform coefficients.\par \KH{គណនាមេគុណ} Fourier Transform \KH{ដើម្បីសិក្សាសមាសធាតុប្រេកង់។}\\[3pt]
+4.\allowbreak{} print(frequency) & Show the complex frequency-domain coefficients.\par \KH{បង្ហាញមេគុណចំនួនកុំផ្លិចក្នុងដែនប្រេកង់។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{pandas}
+\noindent{\color{tealDark}\bfseries pandas \KH{សម្រាប់គ្រប់គ្រងទិន្នន័យ}}\par\smallskip
+
+Wes McKinney began pandas in 2008 to work with financial and business data. It combines array computing, spreadsheet-like manipulation and relational operations. The name is associated with panel data and Python data analysis; pandas became a community-maintained project.\par\vspace{2pt}
+Wes McKinney \KH{ចាប់ផ្តើមបង្កើត} pandas \KH{នៅឆ្នាំ} 2008 \KH{សម្រាប់ទិន្នន័យហិរញ្ញវត្ថុ និងអាជីវកម្ម។ វារួមបញ្ចូលការគណនាអារេ ការរៀបចំតារាង និងប្រមាណវិធីបែប} Database\KH{។ ឈ្មោះ} pandas \KH{ទាក់ទងនឹង} Panel Data \KH{និង} Python Data Analysis \KH{ហើយក្រោយមកក្លាយជាគម្រោងដែលគ្រប់គ្រងដោយសហគមន៍។}\par\medskip
+
+Series is a one-dimensional labeled array. DataFrame is a two-dimensional table with row and column labels; columns can have different types. The index allows labeled selection and alignment.\par\vspace{2pt}
+Series \KH{ជាអារេមួយវិមាត្រដែលមាន} Label\KH{។} DataFrame \KH{ជាតារាងពីរវិមាត្រមាន} Label \KH{ជួរដេក និងជួរឈរ ហើយជួរឈរអាចមានប្រភេទទិន្នន័យខុសគ្នា។} Index \KH{ជួយជ្រើសរើស និងផ្គូផ្គងទិន្នន័យតាមឈ្មោះ។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\matrix[matrix of nodes,nodes={draw=ruleBlue,minimum width=17mm,minimum height=7mm},row 1/.style={nodes={fill=tealDark!12}}] (s) {
+Index & Value\\
+A & 80\\B & 90\\C & 95\\};
+\matrix[matrix of nodes,nodes={draw=ruleBlue,minimum width=17mm,minimum height=7mm},row 1/.style={nodes={fill=tealDark!12}},right=13mm of s] (d) {
+Index & Name & Score\\0 & Dara & 80\\1 & Sokha & 90\\2 & Bopha & 95\\};
+\node[below=3mm of s]{Series (1D)};\node[below=3mm of d]{DataFrame (2D)};
+\end{tikzpicture}\par\smallskip{\small\itshape Two core pandas data structures.}\par{\small \KH{រចនាសម្ព័ន្ធទិន្នន័យសំខាន់ពីររបស់} pandas\KH{។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 13} {\bfseries\color{navy}Series and index alignment}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+a = pd.Series([10, 20], index=["A", "B"])
+b = pd.Series([30, 40], index=["B", "A"])
+print(a + b)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+A    50
+B    50
+dtype: int64
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+2.\allowbreak{} a = pd.\allowbreak{}Series([10,\allowbreak{} 20],\allowbreak{} index=["A",\allowbreak{} "B"]) & Create Series a, assigning labels A and B.\par \KH{បង្កើត} Series a \KH{ដោយផ្តល់} Label A \KH{និង} B\KH{។}\\[3pt]
+3.\allowbreak{} b = pd.\allowbreak{}Series([30,\allowbreak{} 40],\allowbreak{} index=["B",\allowbreak{} "A"]) & Create Series b, with reversed label order.\par \KH{បង្កើត} Series b \KH{ដែលមាន} Label \KH{ផ្ទុយលំដាប់។}\\[3pt]
+4.\allowbreak{} print(a + b) & Add by label: A is 10+40 and B is 20+30.\par \KH{បូកតាម} Label \KH{ដូចគ្នា៖} A \KH{ស្មើ} 10+40 \KH{ហើយ} B \KH{ស្មើ} 20+30\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Labeled axes & Name rows and columns, and align data by index.\par \KH{ដាក់ឈ្មោះជួរដេក និងជួរឈរ ហើយផ្គូផ្គងតាម} Index\KH{។}\\[3pt]
+Time series & Use dates and time-based selection or frequency conversion.\par \KH{ប្រើកាលបរិច្ឆេទ និងជ្រើសរើស ឬបម្លែងចន្លោះពេល។}\\[3pt]
+Metadata & Keep index and column names during many operations.\par \KH{រក្សាឈ្មោះជួរដេក និងជួរឈរក្នុងប្រមាណវិធីជាច្រើន។}\\[3pt]
+Missing values & Detect, remove or carefully fill missing data.\par \KH{រកឃើញ លុប ឬបំពេញទិន្នន័យបាត់ដោយប្រុងប្រយ័ត្ន។}\\[3pt]
+Relational operations & Merge or join tables by keys.\par \KH{ភ្ជាប់តារាងតាម} Key\KH{។}\\[3pt]
+Indexing and slicing & Select a subset or rearrange data.\par \KH{ជ្រើសផ្នែកទិន្នន័យ ឬរៀបចំឡើងវិញ។}\\[3pt]
+Aggregation & Summarize groups using mean, sum, count, etc.\par \KH{សង្ខេបក្រុមដោយគណនាមធ្យមភាគ ផលបូក ចំនួន និងផ្សេងៗ។}\\[3pt]
+Reshaping & Change the arrangement of rows and columns.\par \KH{ប្តូររូបរាងជួរដេក និងជួរឈរ។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 14} {\bfseries\color{navy}Cleaning, filtering and grouping}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+df = pd.DataFrame({"Class": ["A", "A", "B", "B"],
+                   "Score": [80, 90, None, 100]})
+print(df["Score"].isna())
+clean = df.dropna(subset=["Score"])
+print(clean[clean["Score"] >= 90])
+print(clean.groupby("Class")["Score"].mean())
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+0    False
+1    False
+2     True
+3    False
+Name: Score, dtype: bool
+  Class  Score
+1     A   90.0
+3     B  100.0
+Class
+A     85.0
+B    100.0
+Name: Score, dtype: float64
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+2.\allowbreak{} df = pd.\allowbreak{}DataFrame(\{"Class": ["A",\allowbreak{} "A",\allowbreak{} "B",\allowbreak{} "B"],\allowbreak{} & Start a table with a class label per record.\par \KH{ចាប់ផ្តើមបង្កើតតារាងមានឈ្មោះថ្នាក់។}\\[3pt]
+3.\allowbreak{} "Score": [80,\allowbreak{} 90,\allowbreak{} None,\allowbreak{} 100]\}) & Supply scores, including one missing value.\par \KH{ផ្តល់ពិន្ទុដែលមានតម្លៃបាត់មួយ។}\\[3pt]
+4.\allowbreak{} print(df["Score"].\allowbreak{}isna()) & Return a Boolean mask for missing scores.\par \KH{បង្ហាញ} Boolean \KH{ដែលប្រាប់ថាតម្លៃណាបាត់។}\\[3pt]
+5.\allowbreak{} clean = df.\allowbreak{}dropna(subset=["Score"]) & Remove records with missing scores for this example.\par \KH{លុបកំណត់ត្រាដែលពិន្ទុបាត់សម្រាប់ឧទាហរណ៍នេះ។}\\[3pt]
+6.\allowbreak{} print(clean[clean["Score"] \textgreater{}= 90]) & Select records with score at least 90.\par \KH{ជ្រើសតែកំណត់ត្រាដែលពិន្ទុចាប់ពី} 90 \KH{ឡើងទៅ។}\\[3pt]
+7.\allowbreak{} print(clean.\allowbreak{}groupby("Class")["Score"].\allowbreak{}mean()) & Group by class, then calculate mean scores.\par \KH{បែងចែកតាមថ្នាក់ រួចគណនាមធ្យមភាគពិន្ទុ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{studybox}
+Use fillna() only when the chosen replacement is justified. Dropping missing rows may introduce bias; examine why the values are missing.\par\vspace{2pt}
+\KH{ប្រើ} fillna() \KH{នៅពេលមានហេតុផលច្បាស់លាស់សម្រាប់តម្លៃជំនួស។ ការលុបជួរដេកដែលទិន្នន័យបាត់អាចបង្កភាពលម្អៀង ដូច្នេះត្រូវពិនិត្យមូលហេតុដែលទិន្នន័យបាត់។}\par\medskip
+
+\end{studybox}
+\subsection{matplotlib}
+\noindent{\color{tealDark}\bfseries matplotlib \KH{សម្រាប់បង្ហាញទិន្នន័យ}}\par\smallskip
+
+Matplotlib, originally developed by John D. Hunter, creates publication-quality figures and integrates with Python’s other data tools. Choose a chart that matches the analytical question.\par\vspace{2pt}
+Matplotlib \KH{ត្រូវបានបង្កើតដំបូងដោយ} John D. Hunter \KH{សម្រាប់គូសក្រាបដែលអាចប្រើក្នុងរបាយការណ៍ និងការបោះពុម្ពផ្សាយ។ ត្រូវជ្រើសក្រាបឱ្យសមស្របនឹងសំណួរដែលចង់វិភាគ។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 15} {\bfseries\color{navy}Four plot types}\par
+\begin{lstlisting}[language=Python]
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(2, 2)
+ax[0, 0].plot([1, 2, 3], [100, 150, 120])
+ax[0, 1].bar(["Math", "Physics", "Python"], [85, 75, 95])
+ax[1, 0].scatter([1, 2, 3, 4], [45, 55, 60, 75])
+ax[1, 1].hist([45,50,55,60,65,70,70,75,80,80,85,90,95], bins=5)
+fig.tight_layout()
+plt.show()
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import matplotlib.\allowbreak{}pyplot as plt & Import Matplotlib’s plotting interface.\par \KH{នាំចូល} pyplot \KH{ជា} plt \KH{សម្រាប់គូសក្រាប។}\\[3pt]
+2.\allowbreak{} fig,\allowbreak{} ax = plt.\allowbreak{}subplots(2,\allowbreak{} 2) & Create a figure with four axes in a 2-by-2 grid.\par \KH{បង្កើត} Figure \KH{ដែលមាន} Axes \KH{បួនក្នុងក្រឡា} 2 \KH{គុណ} 2\KH{។}\\[3pt]
+3.\allowbreak{} ax[0,\allowbreak{} 0].\allowbreak{}plot([1,\allowbreak{} 2,\allowbreak{} 3],\allowbreak{} [100,\allowbreak{} 150,\allowbreak{} 120]) & Draw a line connecting ordered values.\par \KH{គូសក្រាបបន្ទាត់ភ្ជាប់តម្លៃតាមលំដាប់។}\\[3pt]
+4.\allowbreak{} ax[0,\allowbreak{} 1].\allowbreak{}bar(["Math",\allowbreak{} "Physics",\allowbreak{} "Python"],\allowbreak{} [85,\allowbreak{} 75,\allowbreak{} 95]) & Compare three categories using bars.\par \KH{ប្រៀបធៀបមុខវិជ្ជាបីដោយក្រាបសសរ។}\\[3pt]
+5.\allowbreak{} ax[1,\allowbreak{} 0].\allowbreak{}scatter([1,\allowbreak{} 2,\allowbreak{} 3,\allowbreak{} 4],\allowbreak{} [45,\allowbreak{} 55,\allowbreak{} 60,\allowbreak{} 75]) & Plot pairs of numerical observations.\par \KH{បង្ហាញគូទិន្នន័យជាលេខដោយចំណុច។}\\[3pt]
+6.\allowbreak{} ax[1,\allowbreak{} 1].\allowbreak{}hist([45,\allowbreak{}50,\allowbreak{}55,\allowbreak{}60,\allowbreak{}65,\allowbreak{}70,\allowbreak{}70,\allowbreak{}75,\allowbreak{}80,\allowbreak{}80,\allowbreak{}85,\allowbreak{}90,\allowbreak{}95],\allowbreak{} bins=5) & Count observations in five equal-width intervals.\par \KH{រាប់ប្រេកង់ពិន្ទុតាមចន្លោះទទឹងស្មើគ្នាប្រាំ។}\\[3pt]
+7.\allowbreak{} fig.\allowbreak{}tight\_layout() & Adjust spacing between subplots.\par \KH{កែចន្លោះរវាងក្រាបរង។}\\[3pt]
+8.\allowbreak{} plt.\allowbreak{}show() & Display the figure.\par \KH{បង្ហាញ} Figure\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[at={(0,0)},anchor=south west,width=6.6cm,height=4.3cm,title=Line plot,xlabel=Month,ylabel=Sales,xtick={1,2,3},axis lines=left]
+\addplot[tealDark,thick,mark=*] coordinates{(1,100)(2,150)(3,120)};
+\end{axis}
+\begin{axis}[at={(7.1cm,0)},anchor=south west,width=6.6cm,height=4.3cm,title=Bar chart,ybar,bar width=10pt,ymin=0,ymax=100,xtick={1,2,3},xticklabels={Math,Physics,Python},ylabel=Score,axis lines=left]
+\addplot[fill=tealDark!50,draw=tealDark] coordinates{(1,85)(2,75)(3,95)};
+\end{axis}
+\begin{axis}[at={(0,-5.2cm)},anchor=south west,width=6.6cm,height=4.3cm,title=Scatter plot,xlabel=Hours,ylabel=Score,axis lines=left]
+\addplot[only marks,tealDark,mark=*] coordinates{(1,45)(2,55)(3,60)(4,75)};
+\end{axis}
+\begin{axis}[at={(7.1cm,-5.2cm)},anchor=south west,width=6.6cm,height=4.3cm,title=Histogram,xlabel=Score,ylabel=Frequency,ymin=0,ymax=4.5,xtick={45,55,65,75,85,95},axis lines=left]
+\addplot+[ybar interval,fill=tealDark!40,draw=tealDark] coordinates{(45,2)(55,2)(65,3)(75,3)(85,3)(95,0)};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape TikZ/PGFPlots equivalents of the four example charts.}\par{\small \KH{ក្រាបទាំងបួនគូសដោយ} TikZ \KH{និង} PGFPlots\KH{។}}\end{minipage}\end{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Line & Show trends in ordered measurements.\par \KH{បង្ហាញនិន្នាការទិន្នន័យតាមលំដាប់។}\\[3pt]
+Bar & Compare categories.\par \KH{ប្រៀបធៀបក្រុមទិន្នន័យ។}\\[3pt]
+Scatter & Examine relationships between two numerical variables.\par \KH{សិក្សាទំនាក់ទំនងរវាងអថេរលេខពីរ។}\\[3pt]
+Histogram & Show distribution using contiguous bins.\par \KH{បង្ហាញការបែងចែកប្រេកង់តាមចន្លោះតម្លៃ។}\\[3pt]
+Box plot & Summarize quartiles, spread and possible outliers.\par \KH{បង្ហាញភាគបួន ការរាយប៉ាយ និងតម្លៃខុសប្រក្រតី។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{IPython and Jupyter}
+\noindent{\color{tealDark}\bfseries IPython \KH{និង} Jupyter \KH{សម្រាប់ការសិក្សាអន្តរកម្ម}}\par\smallskip
+
+IPython began as Fernando Pérez’s enhanced interactive interpreter in 2001. It helps execute, inspect, test, debug and explore code. Jupyter grew from that project in 2014, supporting notebooks and multiple language kernels. Neither is itself a numerical library.\par\vspace{2pt}
+IPython \KH{ត្រូវបានចាប់ផ្តើមដោយ} Fernando Pérez \KH{នៅឆ្នាំ} 2001 \KH{ជា} Interpreter \KH{អន្តរកម្មដែលមានមុខងារបន្ថែម។ វាជួយដំណើរការ ពិនិត្យ សាកល្បង និងកែកំហុសកូដ។} Jupyter \KH{កើតចេញពីគម្រោងនេះនៅឆ្នាំ} 2014 \KH{គាំទ្រ} Notebook \KH{និង} Kernel \KH{ភាសាច្រើន។ វាមិនមែនជា} Library \KH{សម្រាប់គណនាលេខដោយផ្ទាល់ទេ។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Notebook & A document containing cells, outputs and metadata.\par \KH{ឯកសារដែលមាន} Cell \KH{លទ្ធផល និងព័ត៌មានបន្ថែម។}\\[3pt]
+Code cell & Contains executable program code.\par \KH{ផ្នែកសម្រាប់សរសេរកូដដែលអាចដំណើរការ។}\\[3pt]
+Markdown cell & Contains text, headings or mathematical explanation.\par \KH{ផ្នែកសម្រាប់ចំណងជើង អត្ថបទ និងការពន្យល់រូបមន្ត។}\\[3pt]
+Kernel & The running process that executes code and retains state.\par Process \KH{ដែលដំណើរការកូដ និងរក្សាអថេរ។}\\[3pt]
+Tab completion / history & Help find names and recall commands.\par \KH{ជួយស្វែងរកឈ្មោះ និងហៅពាក្យបញ្ជាចាស់មកវិញ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel] (a) {Write code};
+\node[panel,right=8mm of a] (b) {Execute};
+\node[panel,below=8mm of b] (c) {Inspect output};
+\node[panel,left=8mm of c] (d) {Modify};
+\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(d);\draw[flow](d)--(a);
+\end{tikzpicture}\par\smallskip{\small\itshape An execute-explore workflow.}\par{\small \KH{សរសេរ ដំណើរការ ពិនិត្យ រួចកែសម្រួល។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 16} {\bfseries\color{navy}Notebook cell}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+scores = [80, 90, 95]
+np.mean(scores)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+88.33333333333333
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy in the active kernel.\par \KH{នាំចូល} NumPy \KH{ក្នុង} Kernel \KH{បច្ចុប្បន្ន។}\\[3pt]
+2.\allowbreak{} scores = [80,\allowbreak{} 90,\allowbreak{} 95] & Create a list of three scores.\par \KH{បង្កើត} List \KH{ពិន្ទុបី។}\\[3pt]
+3.\allowbreak{} np.\allowbreak{}mean(scores) & Compute the mean; a notebook displays the value of the last expression.\par \KH{គណនាមធ្យមភាគ ហើយ} Notebook \KH{បង្ហាញតម្លៃនៃ} Expression \KH{ចុងក្រោយ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{studybox}
+In a .py script, use print(np.mean(scores)) to show the result. In a notebook, run the cell with Shift+Enter and run prerequisite cells first.\par\vspace{2pt}
+\KH{ក្នុងឯកសារ} .py \KH{ប្រើ} print \KH{ដើម្បីបង្ហាញលទ្ធផល។ ក្នុង} Notebook \KH{ចុច} Shift+Enter \KH{ហើយត្រូវដំណើរការ} Cell \KH{ដែលត្រូវការជាមុន។}\par\medskip
+
+\end{studybox}
+\subsection{SciPy (Scientific Python)}
+\noindent{\color{tealDark}\bfseries SciPy \KH{សម្រាប់គណនាវិទ្យាសាស្ត្រ}}\par\smallskip
+
+SciPy builds upon NumPy and provides algorithms for scientific computations: integration, differential equations, linear algebra, optimization, signals, sparse matrices, special functions and statistics.\par\vspace{2pt}
+SciPy \KH{ដំណើរការរួមជាមួយ} NumPy \KH{និងផ្តល់} Algorithms \KH{សម្រាប់អាំងតេក្រាល សមីការឌីផេរ៉ង់ស្យែល ពិជគណិតលីនេអ៊ែរ អប្បបរមា អតិបរមា សញ្ញា ម៉ាទ្រីសមានសូន្យច្រើន អនុគមន៍ពិសេស និងស្ថិតិ។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+scipy.integrate & Numerical integration and differential equation solvers.\par \KH{គណនាអាំងតេក្រាលជាលេខ និងដោះស្រាយសមីការឌីផេរ៉ង់ស្យែល។}\\[3pt]
+scipy.linalg & Linear equations and matrix factorizations.\par \KH{ដោះស្រាយសមីការលីនេអ៊ែរ និងបំបែកម៉ាទ្រីស។}\\[3pt]
+scipy.optimize & Minimization and root finding.\par \KH{រកអប្បបរមា និងឫសអនុគមន៍។}\\[3pt]
+scipy.signal & Signal filtering and peak detection.\par \KH{ចម្រាញ់} Signal \KH{និងរកកំពូលសញ្ញា។}\\[3pt]
+scipy.sparse & Store sparse matrices and solve sparse systems.\par \KH{ផ្ទុកម៉ាទ្រីសដែលមានសូន្យច្រើន និងដោះស្រាយប្រព័ន្ធសមីការ។}\\[3pt]
+scipy.special & Special functions such as gamma.\par \KH{គណនាអនុគមន៍ពិសេសដូចជា} Gamma\KH{។}\\[3pt]
+scipy.stats & Probability distributions, descriptive statistics and tests.\par \KH{គណនាបំណែងចែកប្រូបាប ស្ថិតិពណ៌នា និងតេស្តស្ថិតិ។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 17} {\bfseries\color{navy}Integration}\par
+\begin{lstlisting}[language=Python]
+from scipy.integrate import quad
+def f(x):
+    return x ** 2
+value, error = quad(f, 0, 2)
+print(value)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+2.666666666666667
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from scipy.\allowbreak{}integrate import quad & Import the numerical quadrature function.\par \KH{នាំចូល} Function \KH{សម្រាប់គណនាអាំងតេក្រាល។}\\[3pt]
+2.\allowbreak{} def f(x): & Define an integrand with variable x.\par \KH{កំណត់អនុគមន៍ដែលមានអថេរ} x\KH{។}\\[3pt]
+3.\allowbreak{} return x ** 2 & Return x squared.\par \KH{ត្រឡប់តម្លៃ} x \KH{លើកជាពីរ។}\\[3pt]
+4.\allowbreak{} value,\allowbreak{} error = quad(f,\allowbreak{} 0,\allowbreak{} 2) & Integrate f from 0 to 2; also obtain an error estimate.\par \KH{គណនាអាំងតេក្រាលពី} 0 \KH{ដល់} 2 \KH{ហើយទទួលការប៉ាន់ស្មានកំហុស។}\\[3pt]
+5.\allowbreak{} print(value) & Display the integral.\par \KH{បង្ហាញលទ្ធផលអាំងតេក្រាល។}\\[3pt]
+\bottomrule\end{longtable}
+\[\int_0^2x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac{8}{3}.\]
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 18} {\bfseries\color{navy}Linear system}\par
+\begin{lstlisting}[language=Python]
+from scipy.linalg import solve
+A = [[2, 1], [1, 3]]
+b = [5, 6]
+x = solve(A, b)
+print(x)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[1.8 1.4]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from scipy.\allowbreak{}linalg import solve & Import a linear-system solver.\par \KH{នាំចូល} Function \KH{ដោះស្រាយប្រព័ន្ធសមីការ។}\\[3pt]
+2.\allowbreak{} A = [[2,\allowbreak{} 1],\allowbreak{} [1,\allowbreak{} 3]] & Create the coefficient matrix.\par \KH{បង្កើតម៉ាទ្រីសមេគុណ។}\\[3pt]
+3.\allowbreak{} b = [5,\allowbreak{} 6] & Create the right-hand-side vector.\par \KH{បង្កើតវ៉ិចទ័រខាងស្តាំនៃសមីការ។}\\[3pt]
+4.\allowbreak{} x = solve(A,\allowbreak{} b) & Solve A x = b.\par \KH{ដោះស្រាយប្រព័ន្ធ} Ax = b\KH{។}\\[3pt]
+5.\allowbreak{} print(x) & Display the two unknowns.\par \KH{បង្ហាញអថេរមិនស្គាល់ទាំងពីរ។}\\[3pt]
+\bottomrule\end{longtable}
+\[\begin{cases}2x+y=5\\x+3y=6\end{cases}\Rightarrow x=1.8,\quad y=1.4.\]
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 19} {\bfseries\color{navy}Optimization}\par
+\begin{lstlisting}[language=Python]
+from scipy.optimize import minimize_scalar
+def f(x):
+    return (x - 3) ** 2 + 2
+result = minimize_scalar(f)
+print(round(result.x, 4), round(result.fun, 4))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+3.0 2.0
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from scipy.\allowbreak{}optimize import minimize\_scalar & Import a one-variable optimizer.\par \KH{នាំចូល} Function \KH{ស្វែងរកអប្បបរមានៃអនុគមន៍អថេរមួយ។}\\[3pt]
+2.\allowbreak{} def f(x): & Define the objective function.\par \KH{កំណត់អនុគមន៍ដែលត្រូវបម្លែងទៅរកអប្បបរមា។}\\[3pt]
+3.\allowbreak{} return (x - 3) ** 2 + 2 & Return the squared distance from 3 plus 2.\par \KH{គណនាការេនៃគម្លាតពី} 3 \KH{បូក} 2\KH{។}\\[3pt]
+4.\allowbreak{} result = minimize\_scalar(f) & Find an approximate minimizing point.\par \KH{រកតម្លៃ} x \KH{ដែលធ្វើឱ្យអនុគមន៍មានអប្បបរមា។}\\[3pt]
+5.\allowbreak{} print(round(result.\allowbreak{}x,\allowbreak{} 4),\allowbreak{} round(result.\allowbreak{}fun,\allowbreak{} 4)) & Print the minimizing x and function value, rounded.\par \KH{បង្ហាញតម្លៃ} x \KH{និងតម្លៃអនុគមន៍ ដោយបង្គត់។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,axis lines=left,xlabel=$x$,ylabel=$f(x)$,xmin=0,xmax=6,ymin=0,ymax=12,grid=major]
+\addplot[domain=0:6,samples=91,tealDark,thick]{(x-3)^2+2};
+\addplot[only marks,mark=*,accent] coordinates{(3,2)};
+\node[anchor=south west] at (axis cs:3,2) {Minimum $(3,2)$};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Minimization of a quadratic function.}\par{\small \KH{អប្បបរមានៃអនុគមន៍ដឺក្រេទីពីរ។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 20} {\bfseries\color{navy}Signal peaks, sparse storage and gamma}\par
+\begin{lstlisting}[language=Python]
+from scipy.signal import find_peaks
+from scipy.sparse import csr_matrix
+from scipy.special import gamma
+peaks, _ = find_peaks([0, 1, 0, 3, 0, 2, 0])
+A = csr_matrix([[0, 0, 3], [0, 5, 0], [0, 0, 0]])
+print(peaks)
+print(A.nnz)
+print(gamma(5))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[1 3 5]
+2
+24.0
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from scipy.\allowbreak{}signal import find\_peaks & Import a signal peak detector.\par \KH{នាំចូល} Function \KH{រកកំពូល} Signal\KH{។}\\[3pt]
+2.\allowbreak{} from scipy.\allowbreak{}sparse import csr\_matrix & Import a compressed sparse row matrix constructor.\par \KH{នាំចូល} CSR \KH{សម្រាប់ផ្ទុកម៉ាទ្រីសមានសូន្យច្រើន។}\\[3pt]
+3.\allowbreak{} from scipy.\allowbreak{}special import gamma & Import the gamma function.\par \KH{នាំចូលអនុគមន៍} Gamma\KH{។}\\[3pt]
+4.\allowbreak{} peaks,\allowbreak{} \_ = find\_peaks([0,\allowbreak{} 1,\allowbreak{} 0,\allowbreak{} 3,\allowbreak{} 0,\allowbreak{} 2,\allowbreak{} 0]) & Find local maxima and ignore the additional properties.\par \KH{រក} Index \KH{នៃកំពូល ហើយមិនប្រើព័ត៌មានបន្ថែម។}\\[3pt]
+5.\allowbreak{} A = csr\_matrix([[0,\allowbreak{} 0,\allowbreak{} 3],\allowbreak{} [0,\allowbreak{} 5,\allowbreak{} 0],\allowbreak{} [0,\allowbreak{} 0,\allowbreak{} 0]]) & Create a sparse matrix containing two nonzero entries.\par \KH{បង្កើត} Sparse Matrix \KH{ដែលមានធាតុមិនសូន្យពីរ។}\\[3pt]
+6.\allowbreak{} print(peaks) & Print the peak indices.\par \KH{បង្ហាញ} Index \KH{នៃកំពូល។}\\[3pt]
+7.\allowbreak{} print(A.\allowbreak{}nnz) & Print the number of stored entries.\par \KH{បង្ហាញចំនួនធាតុដែលបានផ្ទុកក្នុង} Sparse Matrix\KH{។}\\[3pt]
+8.\allowbreak{} print(gamma(5)) & Evaluate gamma(5), which equals 4 factorial.\par \KH{គណនា} Gamma \KH{នៃ} 5 \KH{ដែលស្មើហ្វាក់តូរីយ៉ែល} 4\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 21} {\bfseries\color{navy}Probability distribution}\par
+\begin{lstlisting}[language=Python]
+from scipy.stats import norm
+p = norm.cdf(1.96)
+print(p)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+0.9750021048517795
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from scipy.\allowbreak{}stats import norm & Import the standard normal distribution object.\par \KH{នាំចូលបំណែងចែកណរម៉ាល់ស្តង់ដា។}\\[3pt]
+2.\allowbreak{} p = norm.\allowbreak{}cdf(1.\allowbreak{}96) & Evaluate the cumulative probability at z=1.96.\par \KH{គណនាប្រូបាបសន្សំពីខាងឆ្វេងរហូតដល់} z \KH{ស្មើ} 1.96\KH{។}\\[3pt]
+3.\allowbreak{} print(p) & Print the probability (approximately 97.5\%).\par \KH{បង្ហាញប្រូបាបប្រហែល} 97.5 \KH{ភាគរយ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,axis lines=left,xlabel=$z$,ylabel=Density,ymin=0,xmin=-4,xmax=4,ymax=.45]
+\addplot[draw=none,fill=tealDark!25,domain=-4:1.96,samples=100] {exp(-x*x/2)/sqrt(2*pi)} \closedcycle;
+\addplot[tealDark,thick,domain=-4:4,samples=120]{exp(-x*x/2)/sqrt(2*pi)};
+\draw[dashed,accent] (axis cs:1.96,0)--(axis cs:1.96,.36);
+\node[anchor=east,font=\small] at (axis cs:1.96,.36){$z=1.96$};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape The shaded area is approximately P(Z \textless{}= 1.96) = 0.975.}\par{\small \KH{ផ្ទៃពណ៌បង្ហាញប្រូបាបសន្សំប្រហែល} 0.975\KH{។}}\end{minipage}\end{center}
+\subsection{scikit-learn}
+\noindent{\color{tealDark}\bfseries scikit-learn \KH{សម្រាប់} Machine Learning}\par\smallskip
+
+Scikit-learn provides consistent tools for machine learning, from data preprocessing to model training and evaluation. Supervised learning uses labeled targets; unsupervised learning looks for patterns without such targets.\par\vspace{2pt}
+scikit-learn \KH{ផ្តល់ឧបករណ៍សម្រាប់រៀបចំទិន្នន័យ បង្រៀន} Model \KH{និងវាយតម្លៃលទ្ធផល។} Supervised Learning \KH{រៀនពីទិន្នន័យដែលមានចម្លើយ។} Unsupervised Learning \KH{ស្វែងរកលំនាំដោយគ្មានចម្លើយកំណត់ជាមុន។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Classification & Predict category labels. Examples: SVM, nearest neighbors, random forest, logistic regression.\par \KH{ព្យាករណ៍ប្រភេទដូចជា ជាប់ ឬធ្លាក់ ដោយប្រើ} SVM, KNN, Random Forest \KH{ឬ} Logistic Regression\KH{។}\\[3pt]
+Regression & Predict numerical outcomes; examples include ridge and lasso.\par \KH{ព្យាករណ៍តម្លៃជាលេខ ដូចជាពិន្ទុ ឬតម្លៃផ្ទះ។} Ridge \KH{និង} Lasso \KH{ជួយគ្រប់គ្រងភាពស្មុគស្មាញ។}\\[3pt]
+Clustering & Group similar unlabeled records; k-means and spectral clustering.\par \KH{បែងចែកទិន្នន័យដែលគ្មាន} Label \KH{ទៅជាក្រុមតាមភាពស្រដៀង។}\\[3pt]
+Dimensionality reduction & Reduce features using PCA, feature selection or factorization.\par \KH{កាត់បន្ថយ} Features \KH{ដោយព្យាយាមរក្សាព័ត៌មានសំខាន់។}\\[3pt]
+Model selection & Compare models using cross-validation, grid search and metrics.\par \KH{វាយតម្លៃ និងជ្រើស} Model \KH{ដោយប្រើ} Cross-validation \KH{និង} Grid Search\KH{។}\\[3pt]
+Preprocessing & Transform inputs, e.g., feature extraction, scaling or normalization.\par \KH{រៀបចំទិន្នន័យមុនបង្រៀន} Model \KH{ដូចជា} Scaling \KH{និង} Normalization\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=48mm] (ml) {Machine learning};
+\node[panel,below left=9mm and 7mm of ml,text width=46mm] (s) {Supervised\\Classification / Regression};
+\node[panel,below right=9mm and 7mm of ml,text width=46mm] (u) {Unsupervised\\Clustering / PCA};
+\draw[flow](ml)--(s);\draw[flow](ml)--(u);
+\end{tikzpicture}\par\smallskip{\small\itshape Two common learning categories.}\par{\small \KH{ប្រភេទ} Machine Learning \KH{សំខាន់ពីរ។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 22} {\bfseries\color{navy}Classification}\par
+\begin{lstlisting}[language=Python]
+from sklearn.tree import DecisionTreeClassifier
+X = [[20], [35], [45], [60], [80], [95]]
+y = ["Fail", "Fail", "Fail", "Pass", "Pass", "Pass"]
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X, y)
+print(model.predict([[70]]))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+['Pass']
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from sklearn.\allowbreak{}tree import DecisionTreeClassifier & Import a decision-tree classification model.\par \KH{នាំចូល} Model Decision Tree \KH{សម្រាប់} Classification\KH{។}\\[3pt]
+2.\allowbreak{} X = [[20],\allowbreak{} [35],\allowbreak{} [45],\allowbreak{} [60],\allowbreak{} [80],\allowbreak{} [95]] & Build a two-dimensional feature matrix.\par \KH{បង្កើត} Feature Matrix \KH{ពីរវិមាត្រ មានពិន្ទុជាអថេរបញ្ចូល។}\\[3pt]
+3.\allowbreak{} y = ["Fail",\allowbreak{} "Fail",\allowbreak{} "Fail",\allowbreak{} "Pass",\allowbreak{} "Pass",\allowbreak{} "Pass"] & Supply one target label per observation.\par \KH{ផ្តល់ចម្លើយជាប់ ឬធ្លាក់សម្រាប់កំណត់ត្រានីមួយៗ។}\\[3pt]
+4.\allowbreak{} model = DecisionTreeClassifier(random\_state=42) & Create a model; use a fixed seed for reproducibility.\par \KH{បង្កើត} Model \KH{ដោយកំណត់} Seed \KH{សម្រាប់ការធ្វើឡើងវិញ។}\\[3pt]
+5.\allowbreak{} model.\allowbreak{}fit(X,\allowbreak{} y) & Train using features X and labels y.\par \KH{បង្រៀន} Model \KH{ដោយប្រើ} X \KH{និងចម្លើយ} y\KH{។}\\[3pt]
+6.\allowbreak{} print(model.\allowbreak{}predict([[70]])) & Predict a label for score 70.\par \KH{ព្យាករណ៍ថាពិន្ទុ} 70 \KH{ជាប់ ឬធ្លាក់។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 23} {\bfseries\color{navy}Linear regression}\par
+\begin{lstlisting}[language=Python]
+from sklearn.linear_model import LinearRegression
+X = [[1], [2], [3], [4], [5]]
+y = [50, 60, 70, 80, 90]
+model = LinearRegression()
+model.fit(X, y)
+print(model.predict([[6]]))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[100.]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from sklearn.\allowbreak{}linear\_model import LinearRegression & Import linear regression.\par \KH{នាំចូល} Linear Regression\KH{។}\\[3pt]
+2.\allowbreak{} X = [[1],\allowbreak{} [2],\allowbreak{} [3],\allowbreak{} [4],\allowbreak{} [5]] & Create the study-hours feature matrix.\par \KH{បង្កើត} Feature Matrix \KH{សម្រាប់ចំនួនម៉ោងរៀន។}\\[3pt]
+3.\allowbreak{} y = [50,\allowbreak{} 60,\allowbreak{} 70,\allowbreak{} 80,\allowbreak{} 90] & Provide the matching observed scores.\par \KH{ផ្តល់ពិន្ទុដែលត្រូវគ្នានឹងម៉ោងរៀន។}\\[3pt]
+4.\allowbreak{} model = LinearRegression() & Instantiate an untrained model.\par \KH{បង្កើត} Model \KH{ដែលមិនទាន់បានបង្រៀន។}\\[3pt]
+5.\allowbreak{} model.\allowbreak{}fit(X,\allowbreak{} y) & Estimate intercept and slope from training data.\par \KH{ប៉ាន់ស្មានមេគុណ និងចំណុចកាត់អ័ក្សពីទិន្នន័យបង្រៀន។}\\[3pt]
+6.\allowbreak{} print(model.\allowbreak{}predict([[6]])) & Predict the score at six hours.\par \KH{ព្យាករណ៍ពិន្ទុសម្រាប់ប្រាំមួយម៉ោង។}\\[3pt]
+\bottomrule\end{longtable}
+\[\widehat{y}=b_0+b_1x=40+10x.\]
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.2cm,axis lines=left,xlabel=Study hours,ylabel=Score,xmin=0,xmax=6.5,ymin=0,ymax=110,grid=major]
+\addplot[domain=0:6,tealDark,thick]{40+10*x};
+\addplot[only marks,mark=*,navy] coordinates{(1,50)(2,60)(3,70)(4,80)(5,90)};
+\addplot[only marks,mark=diamond*,accent,mark size=3] coordinates{(6,100)};
+\node[anchor=north east] at (axis cs:6,100) {Prediction};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Toy regression example, not evidence of student performance.}\par{\small \KH{ឧទាហរណ៍សិប្បនិម្មិតសម្រាប់} Regression \KH{មិនមែនទិន្នន័យពិតរបស់សិស្សទេ។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 24} {\bfseries\color{navy}Clustering and scaling}\par
+\begin{lstlisting}[language=Python]
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+X = [[1, 2], [2, 1], [1, 1], [8, 9], [9, 8], [9, 9]]
+model = KMeans(n_clusters=2, random_state=42, n_init=10)
+model.fit(X)
+print(model.labels_)
+scaler = StandardScaler()
+print(scaler.fit_transform([[10], [20], [30]]))
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} from sklearn.\allowbreak{}cluster import KMeans & Import a clustering algorithm.\par \KH{នាំចូល} KMeans \KH{សម្រាប់បែងចែកក្រុម។}\\[3pt]
+2.\allowbreak{} from sklearn.\allowbreak{}preprocessing import StandardScaler & Import a standardization tool.\par \KH{នាំចូលឧបករណ៍} StandardScaler\KH{។}\\[3pt]
+3.\allowbreak{} X = [[1,\allowbreak{} 2],\allowbreak{} [2,\allowbreak{} 1],\allowbreak{} [1,\allowbreak{} 1],\allowbreak{} [8,\allowbreak{} 9],\allowbreak{} [9,\allowbreak{} 8],\allowbreak{} [9,\allowbreak{} 9]] & Create six observations with two features each.\par \KH{បង្កើតទិន្នន័យប្រាំមួយកំណត់ត្រា មានពីរ} Features\KH{។}\\[3pt]
+4.\allowbreak{} model = KMeans(n\_clusters=2,\allowbreak{} random\_state=42,\allowbreak{} n\_init=10) & Create two clusters with reproducible initialization and ten initializations.\par \KH{កំណត់ចំនួនក្រុមពីរ ហើយធ្វើការចាប់ផ្តើមដប់ដង ដោយ} Seed \KH{ថេរ។}\\[3pt]
+5.\allowbreak{} model.\allowbreak{}fit(X) & Fit cluster centers from data.\par \KH{បង្រៀន} Model \KH{ដើម្បីរកកណ្តាលក្រុម។}\\[3pt]
+6.\allowbreak{} print(model.\allowbreak{}labels\_) & Show assigned cluster labels (label numbers may vary).\par \KH{បង្ហាញលេខក្រុមដែលបានកំណត់។ លេខក្រុមអាចប្តូរគ្នា។}\\[3pt]
+7.\allowbreak{} scaler = StandardScaler() & Create a scaler.\par \KH{បង្កើត} Scaler\KH{។}\\[3pt]
+8.\allowbreak{} print(scaler.\allowbreak{}fit\_transform([[10],\allowbreak{} [20],\allowbreak{} [30]])) & Fit and transform one column using its mean and standard deviation.\par \KH{គណនាមធ្យម និងគម្លាតស្តង់ដា រួចបម្លែងតម្លៃ។}\\[3pt]
+\bottomrule\end{longtable}
+\[z=\frac{x-\mu}{\sigma}.\]
+The scaled values are approximately -1.2247, 0 and 1.2247. In real evaluation, fit preprocessing only on training data, then transform validation/test data to avoid leakage.\par\vspace{2pt}
+\KH{តម្លៃដែលបានបម្លែងប្រហែល} -1.2247, 0 \KH{និង} 1.2247\KH{។ ក្នុងការវាយតម្លៃ} Model \KH{ពិត ត្រូវ} Fit Scaler \KH{តែលើទិន្នន័យបង្រៀន ហើយ} Transform \KH{ទិន្នន័យតេស្ត ដើម្បីជៀសវាង} Data Leakage\KH{។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5cm,axis lines=left,xlabel=Feature 1,ylabel=Feature 2,xmin=0,xmax=10,ymin=0,ymax=10]
+\addplot[only marks,tealDark,mark=*] coordinates{(1,2)(2,1)(1,1)};
+\addplot[only marks,accent,mark=triangle*] coordinates{(8,9)(9,8)(9,9)};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Two groups of nearby observations.}\par{\small \KH{ទិន្នន័យពីរក្រុមដែលធាតុក្នុងក្រុមនៅជិតគ្នា។}}\end{minipage}\end{center}
+\subsection{statsmodels}
+\noindent{\color{tealDark}\bfseries statsmodels \KH{សម្រាប់គំរូស្ថិតិ}}\par\smallskip
+
+Statsmodels focuses on classical statistical modeling and econometrics, including regression, uncertainty estimates, hypothesis tests and model diagnostics. Patsy supports formula-based model specification inspired by R.\par\vspace{2pt}
+statsmodels \KH{ផ្តោតលើគំរូស្ថិតិ និងវិធីសាស្ត្រសេដ្ឋកិច្ច រួមមាន} Regression \KH{ការប៉ាន់ស្មានភាពមិនប្រាកដប្រជា តេស្តសម្មតិកម្ម និងការពិនិត្យ} Model\KH{។} Patsy \KH{គាំទ្រការសរសេរគំរូតាម} Formula\KH{។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Regression & OLS, generalized linear, robust and mixed-effects models.\par OLS \KH{គំរូលីនេអ៊ែរ គំរូទូទៅ គំរូធន់នឹង} Outliers \KH{និង} Mixed Effects\KH{។}\\[3pt]
+ANOVA & Analysis of variance compares means under model assumptions.\par \KH{វិភាគវ៉ារ្យ៉ង់សម្រាប់ប្រៀបធៀបមធ្យមតាមលក្ខខណ្ឌរបស់គំរូ។}\\[3pt]
+Time series & AR, ARMA, ARIMA and VAR models.\par \KH{គំរូសម្រាប់វិភាគទិន្នន័យតាមពេលវេលា។}\\[3pt]
+Nonparametric & Kernel density and kernel regression.\par \KH{វិធីសាស្ត្រមិនកំណត់ទម្រង់} Parametric \KH{តឹងរ៉ឹង។}\\[3pt]
+Inference & Estimate parameters with standard errors, intervals and p-values.\par \KH{ប៉ាន់ស្មានមេគុណគំរូ ជាមួយកំហុសស្តង់ដា ចន្លោះទំនុកចិត្ត និង} p-value\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 25} {\bfseries\color{navy}Ordinary least squares}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import statsmodels.formula.api as smf
+df = pd.DataFrame({"hours": [1, 2, 3, 4, 5],
+                   "score": [48, 61, 69, 82, 90]})
+model = smf.ols("score ~ hours", data=df).fit()
+print(model.params)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+Intercept    38.5
+hours        10.5
+dtype: float64
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas for the table.\par \KH{នាំចូល} pandas \KH{សម្រាប់តារាង។}\\[3pt]
+2.\allowbreak{} import statsmodels.\allowbreak{}formula.\allowbreak{}api as smf & Import the formula-based statsmodels API.\par \KH{នាំចូល} API \KH{ដែលអាចសរសេរ} Formula \KH{បាន។}\\[3pt]
+3.\allowbreak{} df = pd.\allowbreak{}DataFrame(\{"hours": [1,\allowbreak{} 2,\allowbreak{} 3,\allowbreak{} 4,\allowbreak{} 5],\allowbreak{} & Start a DataFrame with study hours.\par \KH{បង្កើតតារាងដែលមានម៉ោងរៀន។}\\[3pt]
+4.\allowbreak{} "score": [48,\allowbreak{} 61,\allowbreak{} 69,\allowbreak{} 82,\allowbreak{} 90]\}) & Add observed scores.\par \KH{បន្ថែមពិន្ទុដែលបានសង្កេត។}\\[3pt]
+5.\allowbreak{} model = smf.\allowbreak{}ols("score \textasciitilde{} hours",\allowbreak{} data=df).\allowbreak{}fit() & Fit a regression of score on hours, with an intercept by default.\par Fit Regression \KH{ពិន្ទុអាស្រ័យលើម៉ោងរៀន ដោយមាន} Intercept \KH{តាមលំនាំដើម។}\\[3pt]
+6.\allowbreak{} print(model.\allowbreak{}params) & Display estimated coefficients.\par \KH{បង្ហាញតម្លៃមេគុណដែលបានប៉ាន់ស្មាន។}\\[3pt]
+\bottomrule\end{longtable}
+The fitted model is approximately score = 38.5 + 10.5 hours. model.summary() adds standard errors, confidence intervals, t-statistics, p-values and R-squared. A p-value is not the probability that the null hypothesis is true.\par\vspace{2pt}
+\KH{គំរូដែលបាន} Fit \KH{ប្រើ} Intercept \KH{និង} Slope\KH{។} model.summary() \KH{បង្ហាញកំហុសស្តង់ដា ចន្លោះទំនុកចិត្ត ស្ថិតិ} t, p-value \KH{និង} R-squared\KH{។} p-value \KH{មិនមែនជាប្រូបាបដែលសម្មតិកម្មសូន្យពិតនោះទេ។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+scikit-learn & Primarily prediction, model selection and predictive metrics.\par \KH{ផ្តោតលើការព្យាករណ៍ ការជ្រើសរើស} Model \KH{និងវាស់សមត្ថភាពព្យាករណ៍។}\\[3pt]
+statsmodels & Primarily statistical inference and interpretation of estimated parameters.\par \KH{ផ្តោតលើការសន្និដ្ឋានស្ថិតិ និងបកស្រាយមេគុណដែលបានប៉ាន់ស្មាន។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Other Packages}
+\noindent{\color{tealDark}\bfseries Packages \KH{បន្ថែម}}\par\smallskip
+
+TensorFlow and PyTorch support deep learning. The author recommends mastering general-purpose data wrangling before specializing in more advanced libraries.\par\vspace{2pt}
+TensorFlow \KH{និង} PyTorch \KH{គាំទ្រ} Deep Learning\KH{។ អ្នកនិពន្ធណែនាំឱ្យរៀនរៀបចំទិន្នន័យទូទៅឱ្យច្បាស់សិន មុននឹងជ្រើសឯកទេសកម្រិតខ្ពស់។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+TensorFlow / PyTorch & Neural networks and deep learning.\par \KH{បណ្តាញសរសៃប្រសាទសិប្បនិម្មិត និង} Deep Learning\KH{។}\\[3pt]
+seaborn & Statistical visualization.\par \KH{បង្ហាញស្ថិតិជាក្រាប។}\\[3pt]
+numba & Compile supported numerical Python functions.\par \KH{ចងក្រង} Function \KH{គណនាលេខដែលគាំទ្រ។}\\[3pt]
+pyarrow / pytables & Columnar and HDF5 data storage tools.\par \KH{គ្រប់គ្រងទិន្នន័យបែប} Columnar \KH{និង} HDF5\KH{។}\\[3pt]
+requests / sqlalchemy & Access HTTP resources and SQL databases.\par \KH{ធ្វើការជាមួយ} HTTP API \KH{និង} Database SQL\KH{។}\\[3pt]
+openpyxl & Read and write Excel workbook formats.\par \KH{អាន និងសរសេរ} Excel\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\clearpage\section{Installation and Setup}
+\noindent{\large\bfseries\color{tealDark}\KH{ការដំឡើង និងរៀបចំបរិស្ថានសិក្សា}}\par\smallskip
+\noindent{\small\color{gray}Book pages 9--13}\par\medskip
+\subsection{Package managers and environments}
+\noindent{\color{tealDark}\bfseries \KH{កម្មវិធីគ្រប់គ្រង} Packages \KH{និង} Environments}\par\smallskip
+
+The textbook uses Python 3.10, Miniconda and conda-forge. Conda manages environments and packages, including native dependencies. A separate environment isolates dependencies so different projects can use different Python and library versions.\par\vspace{2pt}
+\KH{សៀវភៅប្រើ} Python 3.10, Miniconda \KH{និង} conda-forge\KH{។} Conda \KH{គ្រប់គ្រង} Environment \KH{និង} Packages \KH{រួមទាំង} Dependencies\KH{។} Environment \KH{ដាច់ដោយឡែកអនុញ្ញាតឱ្យគម្រោងនីមួយៗប្រើជំនាន់} Python \KH{និង} Libraries \KH{ផ្សេងគ្នាដោយកាត់បន្ថយបញ្ហាប៉ះទង្គិច។}\par\medskip
+
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=55mm] (m) {Miniconda / conda};
+\node[panel,text width=48mm,below left=10mm and 5mm of m] (a) {pydata-book\\Python 3.10\\NumPy, pandas, Jupyter};
+\node[panel,text width=48mm,below right=10mm and 5mm of m] (b) {Other project\\Different Python version\\Other packages};
+\draw[flow](m)--(a);\draw[flow](m)--(b);
+\end{tikzpicture}\par\smallskip{\small\itshape Separate environments isolate package versions.}\par{\small Environment \KH{ដាច់ដោយឡែកកាត់បន្ថយបញ្ហាជំនាន់} Packages\KH{។}}\end{minipage}\end{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Interpreter & Executes Python code.\par \KH{កម្មវិធីដែលដំណើរការ} Python Code\KH{។}\\[3pt]
+Package & Installable bundle of code.\par \KH{កញ្ចប់កូដដែលអាចដំឡើងបាន។}\\[3pt]
+Dependency & A package required by another package.\par \KH{កញ្ចប់ដែលកម្មវិធីមួយត្រូវការដើម្បីដំណើរការ។}\\[3pt]
+Environment & Isolated Python installation and dependencies.\par \KH{បរិស្ថាន} Python \KH{ដែលមាន} Dependencies \KH{ដាច់ដោយឡែក។}\\[3pt]
+Conda & Environment and package manager.\par \KH{កម្មវិធីគ្រប់គ្រង} Environment \KH{និង} Packages\KH{។}\\[3pt]
+pip & Python package installer.\par \KH{កម្មវិធីដំឡើង} Python Packages\KH{។}\\[3pt]
+Miniconda & Minimal installation containing the conda tools.\par \KH{ការដំឡើង} Conda \KH{បែបតូច។}\\[3pt]
+conda-forge & Community-maintained package channel.\par \KH{ប្រភព} Packages \KH{ដែលថែទាំដោយសហគមន៍។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Miniconda on Windows}
+\noindent{\color{tealDark}\bfseries \KH{ដំឡើង} Miniconda \KH{លើ} Windows}\par\smallskip
+
+Download a compatible installer from the conda documentation. For a personal laptop, a user-only installation is usually sufficient. Open Miniconda Prompt or Anaconda Prompt from the Start menu.\par\vspace{2pt}
+\KH{ទាញយក} Installer \KH{ដែលសមស្របពីឯកសារណែនាំ} Conda\KH{។ សម្រាប់} Laptop \KH{ផ្ទាល់ខ្លួន ជ្រើសដំឡើងសម្រាប់អ្នកប្រើតែម្នាក់បាន។ បន្ទាប់មកបើក} Miniconda Prompt \KH{ឬ} Anaconda Prompt \KH{តាម} Start Menu\KH{។}\par\medskip
+
+\url{https://docs.conda.io/projects/miniconda/en/latest/}\par
+PATH tells the operating system where to find executables. If several Python installations exist, using their respective prompts or selecting the correct environment avoids accidentally executing the wrong interpreter.\par\vspace{2pt}
+PATH \KH{ប្រាប់ប្រព័ន្ធប្រតិបត្តិការថាត្រូវស្វែងរកកម្មវិធីនៅ} Folder \KH{ណា។ បើមាន} Python \KH{ច្រើនជំនាន់ ការប្រើ} Prompt \KH{ឬជ្រើស} Environment \KH{ត្រឹមត្រូវអាចជៀសវាងការហៅ} Interpreter \KH{ខុស។}\par\medskip
+
+\par\medskip\noindent{\bfseries\color{navy}Terminal commands (Windows, Linux, macOS)}\par
+\begin{lstlisting}[language=bash]
+conda --version
+python --version
+python
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} conda --version & Check that conda is available.\par \KH{ពិនិត្យថា} Conda \KH{អាចប្រើបាន។}\\[3pt]
+2.\allowbreak{} python --version & Check the selected Python version.\par \KH{ពិនិត្យជំនាន់} Python \KH{ដែលកំពុងប្រើ។}\\[3pt]
+3.\allowbreak{} python & Start the interactive Python interpreter.\par \KH{បើក} Python Interpreter \KH{អន្តរកម្ម។}\\[3pt]
+\bottomrule\end{longtable}
+\par\medskip\noindent{\bfseries\color{navy}Inside the Python interpreter}\par
+\begin{lstlisting}[language=Python]
+print("Hello, Data Science!")
+exit()
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+Hello, Data Science!
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} print("Hello,\allowbreak{} Data Science!") & Print a test message.\par \KH{បង្ហាញសារដើម្បីសាកល្បង} Python\KH{។}\\[3pt]
+2.\allowbreak{} exit() & Return to the terminal.\par \KH{ចាកចេញពី} Interpreter \KH{ទៅ} Terminal \KH{វិញ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{GNU/Linux}
+\noindent{\color{tealDark}\bfseries \KH{ដំឡើងលើ} GNU/Linux}\par\smallskip
+
+Use the installer matching the processor architecture (for example x86-64). After downloading it, execute it with bash in a terminal. Choose a suitable location, allow shell initialization if desired, then open a new terminal to test Python.\par\vspace{2pt}
+\KH{ជ្រើស} Installer \KH{ដែលស្របនឹង} CPU Architecture \KH{ដូចជា} x86-64\KH{។ បន្ទាប់ពីទាញយក ប្រើ} bash \KH{ក្នុង} Terminal \KH{ដើម្បីដំឡើង។ ជ្រើស} Folder \KH{សមស្រប អនុញ្ញាតឱ្យកំណត់} Shell \KH{ប្រសិនបើចង់ ហើយបើក} Terminal \KH{ថ្មីដើម្បីពិនិត្យ} Python\KH{។}\par\medskip
+
+\par\medskip\noindent{\bfseries\color{navy}Illustrative Linux installer command}\par
+\begin{lstlisting}[language=bash]
+bash Miniconda3-latest-Linux-x86_64.sh
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} bash Miniconda3-latest-Linux-x86\_64.\allowbreak{}sh & Run the downloaded installer script (replace the filename if needed).\par \KH{ដំណើរការ} Installer \KH{ដែលបានទាញយក។ ប្តូរឈ្មោះឯកសារប្រសិនបើមិនដូចគ្នា។}\\[3pt]
+\bottomrule\end{longtable}
+Linux distribution package managers like apt may also install Python packages, but conda provides a more consistent environment setup across operating systems.\par\vspace{2pt}
+Package Manager \KH{របស់} Linux \KH{ដូចជា} apt \KH{អាចដំឡើង} Python Packages \KH{ផងដែរ ប៉ុន្តែ} Conda \KH{ជួយកំណត់} Environment \KH{ឱ្យស្រដៀងគ្នានៅប្រព័ន្ធផ្សេងៗ។}\par\medskip
+
+\subsection{Miniconda on macOS}
+\noindent{\color{tealDark}\bfseries \KH{ដំឡើងលើ} macOS}\par\smallskip
+
+Select the Apple Silicon (arm64) or Intel (x86\_64) installer for the actual Mac. The installer may initialize the shell profile. Run the appropriate command only, then reopen the terminal.\par\vspace{2pt}
+\KH{ជ្រើស} Installer \KH{របស់} Apple Silicon \KH{ឬ} Intel \KH{ឱ្យត្រូវនឹងម៉ាស៊ីន។} Installer \KH{អាចកំណត់} Shell Profile\KH{។ ដំណើរការតែពាក្យបញ្ជាដែលត្រូវនឹងម៉ាស៊ីន រួចបើក} Terminal \KH{សាជាថ្មី។}\par\medskip
+
+\par\medskip\noindent{\bfseries\color{navy}Illustrative macOS installation commands (choose one)}\par
+\begin{lstlisting}[language=bash]
+bash ~/Downloads/Miniconda3-latest-MacOSX-arm64.sh
+bash ~/Downloads/Miniconda3-latest-MacOSX-x86_64.sh
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} bash \textasciitilde{}/Downloads/Miniconda3-latest-MacOSX-arm64.\allowbreak{}sh & Apple Silicon option; replace the downloaded filename if needed.\par \KH{ជម្រើសសម្រាប់} Apple Silicon\KH{។ ប្តូរឈ្មោះ} Installer \KH{តាមឯកសារពិត។}\\[3pt]
+2.\allowbreak{} bash \textasciitilde{}/Downloads/Miniconda3-latest-MacOSX-x86\_64.\allowbreak{}sh & Intel option; do not run both installers.\par \KH{ជម្រើសសម្រាប់} Intel\KH{។ មិនត្រូវដំឡើងទាំងពីរទេ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Installing Necessary Packages}
+\noindent{\color{tealDark}\bfseries \KH{ដំឡើង} Packages \KH{ដែលចាំបាច់}}\par\smallskip
+
+\par\medskip\noindent{\bfseries\color{navy}Conda setup from the textbook, with NumPy explicit}\par
+\begin{lstlisting}[language=bash]
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+conda create -y -n pydata-book python=3.10
+conda activate pydata-book
+conda install -y numpy pandas jupyter matplotlib
+conda info
+conda list
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} conda config --add channels conda-forge & Add conda-forge as a package channel.\par \KH{បន្ថែម} conda-forge \KH{ជាប្រភព} Packages\KH{។}\\[3pt]
+2.\allowbreak{} conda config --set channel\_priority strict & Prefer packages from the highest-priority channel consistently.\par \KH{កំណត់អាទិភាព} Channel \KH{ឱ្យតឹងរ៉ឹង។}\\[3pt]
+3.\allowbreak{} conda create -y -n pydata-book python=3.\allowbreak{}10 & Create an environment named pydata-book using Python 3.10; -y confirms automatically.\par \KH{បង្កើត} Environment \KH{ឈ្មោះ} pydata-book \KH{ដែលប្រើ} Python 3.10\KH{។} -y \KH{មានន័យថាយល់ព្រមស្វ័យប្រវត្តិ។}\\[3pt]
+4.\allowbreak{} conda activate pydata-book & Activate the new environment.\par \KH{ចូល} Environment \KH{ថ្មី។}\\[3pt]
+5.\allowbreak{} conda install -y numpy pandas jupyter matplotlib & Install the core packages and their dependencies.\par \KH{ដំឡើង} Packages \KH{មូលដ្ឋាន និង} Dependencies\KH{។}\\[3pt]
+6.\allowbreak{} conda info & Inspect information about conda and the active environment.\par \KH{បង្ហាញព័ត៌មាន} Conda \KH{និង} Environment \KH{បច្ចុប្បន្ន។}\\[3pt]
+7.\allowbreak{} conda list & List installed packages in the active environment.\par \KH{បង្ហាញ} Packages \KH{ដែលបានដំឡើងក្នុង} Environment\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\par\medskip\noindent{\bfseries\color{navy}Optional packages for subsequent book chapters}\par
+\begin{lstlisting}[language=bash]
+conda install -y lxml beautifulsoup4 html5lib openpyxl
+conda install -y requests sqlalchemy seaborn scipy
+conda install -y statsmodels patsy scikit-learn pyarrow pytables numba
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} conda install -y lxml beautifulsoup4 html5lib openpyxl & Install HTML/XML and spreadsheet tools.\par \KH{ដំឡើងឧបករណ៍} HTML, XML \KH{និង} Excel\KH{។}\\[3pt]
+2.\allowbreak{} conda install -y requests sqlalchemy seaborn scipy & Install networking, SQL, visualization and scientific tools.\par \KH{ដំឡើងឧបករណ៍} Network, SQL, Visualization \KH{និងវិទ្យាសាស្ត្រ។}\\[3pt]
+3.\allowbreak{} conda install -y statsmodels patsy scikit-learn pyarrow pytables numba & Install modeling, file-format and performance tools.\par \KH{ដំឡើងឧបករណ៍} Model \KH{ទម្រង់ឯកសារ និងបង្កើនប្រសិទ្ធភាព។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+lxml / beautifulsoup4 / html5lib & Parse web documents.\par \KH{វិភាគ និងអានឯកសារ} HTML/XML\KH{។}\\[3pt]
+openpyxl & Excel workbook I/O.\par \KH{អាន សរសេរ} Excel\KH{។}\\[3pt]
+requests & HTTP requests.\par \KH{ផ្ញើសំណើ} HTTP \KH{ទៅ} API\KH{។}\\[3pt]
+sqlalchemy & Database connectivity.\par \KH{ភ្ជាប់ទៅ} Database\KH{។}\\[3pt]
+seaborn / scipy & Statistical plots and scientific algorithms.\par \KH{ក្រាបស្ថិតិ និង} Algorithms \KH{វិទ្យាសាស្ត្រ។}\\[3pt]
+statsmodels / patsy & Statistical models and formula design.\par \KH{គំរូស្ថិតិ និង} Formula\KH{។}\\[3pt]
+scikit-learn & Machine learning.\par \KH{បង្រៀន និងវាយតម្លៃ} Model\KH{។}\\[3pt]
+pyarrow / pytables & Data interchange and storage.\par \KH{ផ្ទេរ និងរក្សាទុកទិន្នន័យ។}\\[3pt]
+numba & Numerical JIT.\par \KH{បង្កើនប្រសិទ្ធភាពកូដគណនា។}\\[3pt]
+\bottomrule\end{longtable}
+\par\medskip\noindent{\bfseries\color{navy}Useful environment commands}\par
+\begin{lstlisting}[language=bash]
+conda env list
+conda activate pydata-book
+conda update pandas
+jupyter notebook
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} conda env list & List available environments.\par \KH{បង្ហាញបញ្ជី} Environment\KH{។}\\[3pt]
+2.\allowbreak{} conda activate pydata-book & Activate the book environment each time a new prompt opens.\par \KH{ចូល} Environment \KH{របស់សៀវភៅរាល់ពេលបើក} Prompt \KH{ថ្មី។}\\[3pt]
+3.\allowbreak{} conda update pandas & Update pandas if you need a newer compatible release.\par \KH{ធ្វើបច្ចុប្បន្នភាព} pandas \KH{ប្រសិនបើត្រូវការជំនាន់ថ្មីដែលសមស្រប។}\\[3pt]
+4.\allowbreak{} jupyter notebook & Launch the notebook application.\par \KH{បើក} Jupyter Notebook\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+Conda can manage native dependencies as well as Python packages. Prefer conda in a conda environment, using pip for packages unavailable through conda. Avoid replacing an installed package with another manager without a reason.\par\vspace{2pt}
+Conda \KH{គ្រប់គ្រង} Dependencies \KH{ប្រភេទ} Native \KH{និង} Python Packages\KH{។ នៅក្នុង} Conda Environment \KH{គួរប្រើ} Conda \KH{ជាមុន បន្ទាប់មកប្រើ} pip \KH{ពេល} Package \KH{មិនមានក្នុង} Conda\KH{។ ជៀសវាងការដំឡើងជំនាន់ជាន់គ្នាដោយកម្មវិធីគ្រប់គ្រងផ្សេងៗដោយគ្មានហេតុផល។}\par\medskip
+
+\par\medskip\noindent{\bfseries\color{navy}Alternative pip commands (when needed)}\par
+\begin{lstlisting}[language=bash]
+python -m pip install package_name
+python -m pip install --upgrade package_name
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} python -m pip install package\_name & Install a package into the selected interpreter; replace package\_name.\par \KH{ដំឡើង} Package \KH{ក្នុង} Interpreter \KH{ដែលបានជ្រើសរើស។ ប្តូរ} package\_name \KH{ទៅឈ្មោះ} Package \KH{ពិត។}\\[3pt]
+2.\allowbreak{} python -m pip install --upgrade package\_name & Upgrade the specified package when appropriate.\par \KH{ធ្វើបច្ចុប្បន្នភាព} Package \KH{ប្រសិនបើសមស្រប។}\\[3pt]
+\bottomrule\end{longtable}
+\par\medskip\noindent{\bfseries\color{navy}Verify installed libraries inside a Notebook or script}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import scipy
+import sklearn
+import statsmodels
+print("Libraries imported successfully.")
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+Libraries imported successfully.
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Check NumPy.\par \KH{ពិនិត្យ} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} import pandas as pd & Check pandas.\par \KH{ពិនិត្យ} pandas\KH{។}\\[3pt]
+3.\allowbreak{} import matplotlib.\allowbreak{}pyplot as plt & Check matplotlib.\par \KH{ពិនិត្យ} matplotlib\KH{។}\\[3pt]
+4.\allowbreak{} import scipy & Check SciPy.\par \KH{ពិនិត្យ} SciPy\KH{។}\\[3pt]
+5.\allowbreak{} import sklearn & Check scikit-learn (import name sklearn).\par \KH{ពិនិត្យ} scikit-learn \KH{ដែល} Import \KH{ជា} sklearn\KH{។}\\[3pt]
+6.\allowbreak{} import statsmodels & Check statsmodels.\par \KH{ពិនិត្យ} statsmodels\KH{។}\\[3pt]
+7.\allowbreak{} print("Libraries imported successfully.\allowbreak{}") & Print the message only if earlier imports succeeded.\par \KH{បង្ហាញសារ បើ} Import \KH{ខាងលើមិនមាន} Error\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{studybox}
+The installer filenames and package commands illustrate the 2022 book workflow; available versions can change. Unpinned library versions may print different output or require adjustments. Do not assume Python 3.10 plus the latest packages is an exact reproduction of the book.\par\vspace{2pt}
+\KH{ឈ្មោះ} Installer \KH{និងពាក្យបញ្ជានេះផ្អែកលើបរិស្ថានសៀវភៅឆ្នាំ} 2022\KH{។ ជំនាន់} Packages \KH{អាចផ្លាស់ប្តូរ ហើយ} Output \KH{អាចខុសគ្នា ប្រសិនបើប្រើជំនាន់ថ្មី។ វាមិនធានាថាដូចបរិស្ថានឯកសារដើមទាំងស្រុងទេ។}\par\medskip
+
+\end{studybox}
+\subsection{Integrated Development Environments and Text Editors}
+\noindent{\color{tealDark}\bfseries IDE \KH{និងកម្មវិធីកែសម្រួលកូដ}}\par\smallskip
+
+An IDE integrates tools for writing, running, debugging and managing a project. The book author works with IPython plus an editor and tests code interactively; notebooks are convenient for data exploration.\par\vspace{2pt}
+IDE \KH{រួមបញ្ចូលឧបករណ៍សម្រាប់សរសេរកូដ ដំណើរការកូដ កែកំហុស និងគ្រប់គ្រង} Project\KH{។ អ្នកនិពន្ធចូលចិត្ត} IPython \KH{រួមជាមួយ} Text Editor \KH{និងសាកល្បងកូដម្តងមួយផ្នែក។} Notebook \KH{ងាយស្រួលសម្រាប់ស្វែងយល់ពីទិន្នន័យ។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Jupyter / IPython & Interactive exploration and reproducible notes.\par \KH{អនុវត្ត និងសាកល្បងកូដអន្តរកម្ម។}\\[3pt]
+VS Code & Code editor with Python support.\par \KH{កម្មវិធីសរសេរកូដដែលគាំទ្រ} Python\KH{។}\\[3pt]
+PyCharm / PyDev & Python-oriented IDEs.\par IDE \KH{សម្រាប់បង្កើត} Project Python\KH{។}\\[3pt]
+Spyder & Scientific computing IDE.\par IDE \KH{សម្រាប់គណនាវិទ្យាសាស្ត្រ។}\\[3pt]
+Visual Studio / Komodo & Software development environments.\par \KH{បរិស្ថានអភិវឌ្ឍកម្មវិធី។}\\[3pt]
+Emacs / Vim / Sublime & Text and code editors.\par \KH{កម្មវិធីកែសម្រួលអត្ថបទ និងកូដ។}\\[3pt]
+\bottomrule\end{longtable}
+\clearpage\section{Community and Conferences}
+\noindent{\large\bfseries\color{tealDark}\KH{សហគមន៍ និងសន្និសីទ}}\par\smallskip
+\noindent{\small\color{gray}Book pages 13--14}\par\medskip
+Open-source communities help you troubleshoot, learn and contribute. Ask reproducible questions: include versions, a short code example, expected output, actual output and the error message. Do not share sensitive data.\par\vspace{2pt}
+\KH{សហគមន៍} Open Source \KH{ជួយឱ្យយើងដោះស្រាយបញ្ហា រៀនបន្ថែម និងចូលរួមអភិវឌ្ឍ។ ពេលសួរសំណួរ បង្ហាញជំនាន់} Library \KH{កូដខ្លី លទ្ធផលរំពឹងទុក លទ្ធផលពិត និង} Error\KH{។ មិនត្រូវចែករំលែកទិន្នន័យឯកជនទេ។}\par\medskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+pydata & pandas and Python data analysis.\par \KH{សំណួរ} pandas \KH{និងវិភាគទិន្នន័យ។}\\[3pt]
+pystatsmodels & Statistical models.\par \KH{សំណួរអំពីគំរូស្ថិតិ។}\\[3pt]
+scikit-learn community & Machine learning.\par \KH{សំណួរអំពី} Machine Learning\KH{។}\\[3pt]
+numpy-discussion & Arrays and numerical computing.\par \KH{សំណួរអំពី} NumPy \KH{និងអារេ។}\\[3pt]
+scipy-user & Scientific Python.\par \KH{សំណួរគណនាវិទ្យាសាស្ត្រ។}\\[3pt]
+PyCon / EuroPython & General Python conferences.\par \KH{សន្និសីទ} Python \KH{ទូទៅ។}\\[3pt]
+SciPy / EuroSciPy & Scientific computing conferences.\par \KH{សន្និសីទ} Scientific Computing\KH{។}\\[3pt]
+PyData / regional PyCon & Data science and local Python communities.\par \KH{សហគមន៍ទិន្នន័យ និង} Python \KH{ក្នុងតំបន់។}\\[3pt]
+\bottomrule\end{longtable}
+Community names and URLs can change. Conferences sometimes offer financial assistance; verify current arrangements with organizers.\par\vspace{2pt}
+\KH{ឈ្មោះសហគមន៍ និង} URL \KH{អាចផ្លាស់ប្តូរ។ សន្និសីទខ្លះអាចមានជំនួយហិរញ្ញវត្ថុ ដូច្នេះត្រូវពិនិត្យព័ត៌មានពីអ្នករៀបចំ។}\par\medskip
+
+\clearpage\section{Navigating This Book}
+\noindent{\large\bfseries\color{tealDark}\KH{របៀបសិក្សាសៀវភៅនេះ}}\par\smallskip
+\noindent{\small\color{gray}Book pages 14--16}\par\medskip
+Study Chapters 2 and 3 for Python language fundamentals, then Chapter 4 for NumPy. Chapter 5 introduces pandas and subsequent chapters cover data loading, cleaning, combining, visualization, aggregation, time series and modeling. Appendix A covers more advanced NumPy.\par\vspace{2pt}
+\KH{ចាប់ផ្តើមពី} Chapter 2 \KH{និង} 3 \KH{សម្រាប់មូលដ្ឋាន} Python \KH{បន្ទាប់មក} Chapter 4 \KH{សម្រាប់} NumPy\KH{។} Chapter 5 \KH{ណែនាំ} pandas \KH{ហើយជំពូកបន្តបន្ទាប់សិក្សាការអានទិន្នន័យ សម្អាត ភ្ជាប់ គូសក្រាប គណនាតាមក្រុម ទិន្នន័យតាមពេលវេលា និងការបង្កើត} Model\KH{។} Appendix A \KH{សម្រាប់} NumPy \KH{កម្រិតខ្ពស់។}\par\medskip
+
+\subsection{Five categories of analysis work}
+\noindent{\color{tealDark}\bfseries \KH{ក្រុមការងារវិភាគសំខាន់ប្រាំ}}\par\smallskip
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Outside world & Read and write file formats and data stores.\par \KH{អាន និងសរសេរឯកសារ ឬប្រភពទិន្នន័យ។}\\[3pt]
+Preparation & Clean, combine, normalize, reshape and select data.\par \KH{សម្អាត ភ្ជាប់ ធ្វើ} Normalization \KH{ប្តូររូបរាង និងជ្រើសទិន្នន័យ។}\\[3pt]
+Transformation & Apply mathematical and statistical operations to data.\par \KH{អនុវត្តប្រមាណវិធីគណិតវិទ្យា និងស្ថិតិ។}\\[3pt]
+Modeling and computation & Use statistical models, ML and computational algorithms.\par \KH{ប្រើគំរូស្ថិតិ} Machine Learning \KH{និង} Algorithms\KH{។}\\[3pt]
+Presentation & Communicate findings using graphics or summaries.\par \KH{បង្ហាញលទ្ធផលតាមក្រាប ឬរបាយការណ៍សង្ខេប។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Code Examples}
+\noindent{\color{tealDark}\bfseries \KH{របៀបអានឧទាហរណ៍កូដ}}\par\smallskip
+
+The book shows IPython input and output using In [n] and Out[n]. Type only the expression or command, not the prompt marker. In Jupyter, Shift+Enter executes a cell. Output can differ slightly across library versions.\par\vspace{2pt}
+\KH{សៀវភៅបង្ហាញ} Input \KH{និង} Output \KH{ជាទម្រង់} In [n] \KH{និង} Out[n]\KH{។ ត្រូវវាយតែកូដប៉ុណ្ណោះ មិនវាយសញ្ញា} Prompt \KH{ទេ។ ក្នុង} Jupyter \KH{ចុច} Shift+Enter \KH{ដើម្បីដំណើរការ} Cell\KH{។ លទ្ធផលអាចខុសតិចតួចតាមជំនាន់} Library\KH{។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 26} {\bfseries\color{navy}Match textbook display conventions}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+import pandas as pd
+pd.options.display.max_columns = 20
+pd.options.display.max_rows = 20
+pd.options.display.max_colwidth = 80
+np.set_printoptions(precision=4, suppress=True)
+a = np.array([1.123456789, 2.987654321])
+print(a)
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[1.1235 2.9877]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+3.\allowbreak{} pd.\allowbreak{}options.\allowbreak{}display.\allowbreak{}max\_columns = 20 & Allow up to 20 displayed columns before truncation.\par \KH{កំណត់ជួរឈរបង្ហាញរហូតដល់} 20 \KH{មុនកាត់ខ្លី។}\\[3pt]
+4.\allowbreak{} pd.\allowbreak{}options.\allowbreak{}display.\allowbreak{}max\_rows = 20 & Allow up to 20 displayed rows before truncation.\par \KH{កំណត់ជួរដេកបង្ហាញរហូតដល់} 20 \KH{មុនកាត់ខ្លី។}\\[3pt]
+5.\allowbreak{} pd.\allowbreak{}options.\allowbreak{}display.\allowbreak{}max\_colwidth = 80 & Set the maximum displayed column text width.\par \KH{កំណត់ទទឹងអត្ថបទបង្ហាញក្នុងជួរឈររហូតដល់} 80\KH{។}\\[3pt]
+6.\allowbreak{} np.\allowbreak{}set\_printoptions(precision=4,\allowbreak{} suppress=True) & Set display precision and suppress scientific notation for small numbers where applicable.\par \KH{កំណត់ភាពលម្អិតក្នុងការបង្ហាញលេខ និងជៀសវាង} Scientific Notation \KH{តាមការកំណត់។}\\[3pt]
+7.\allowbreak{} a = np.\allowbreak{}array([1.\allowbreak{}123456789,\allowbreak{} 2.\allowbreak{}987654321]) & Create an array containing high-precision values.\par \KH{បង្កើតអារេដែលមានតម្លៃទសភាគច្រើនខ្ទង់។}\\[3pt]
+8.\allowbreak{} print(a) & Print using the changed display options; underlying values remain unchanged.\par \KH{បង្ហាញតាមការកំណត់ថ្មី ប៉ុន្តែតម្លៃក្នុង} Memory \KH{មិនបានប្តូរ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Data for Examples}
+\noindent{\color{tealDark}\bfseries \KH{ទិន្នន័យសម្រាប់អនុវត្ត}}\par\smallskip
+
+The author provides supplementary chapter notebooks and example datasets. Download the repository using Git or extract the complete ZIP archive, then start Jupyter from the repository directory.\par\vspace{2pt}
+\KH{អ្នកនិពន្ធផ្តល់} Notebook \KH{តាមជំពូក និងទិន្នន័យសម្រាប់អនុវត្ត។ អ្នកអាចទាញយក} Repository \KH{តាម} Git \KH{ឬទាញយក} ZIP \KH{ហើយពន្លាឯកសារទាំងអស់។ បើក} Jupyter \KH{ពី} Folder \KH{ដែលមានឯកសារទាំងនោះ។}\par\medskip
+
+\url{https://github.com/wesm/pydata-book}\par\url{https://wesmckinney.com/book/}\par
+\par\medskip\noindent{\bfseries\color{navy}Download and enter the example directory}\par
+\begin{lstlisting}[language=bash]
+git clone https://github.com/wesm/pydata-book.git
+cd pydata-book
+jupyter notebook
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} git clone https://github.\allowbreak{}com/wesm/pydata-book.\allowbreak{}git & Download the author’s public example repository if Git is installed.\par \KH{ទាញយក} Repository \KH{ឧទាហរណ៍របស់អ្នកនិពន្ធ ប្រសិនបើបានដំឡើង} Git\KH{។}\\[3pt]
+2.\allowbreak{} cd pydata-book & Change the current directory to the repository.\par \KH{ចូល} Folder \KH{ដែលបានទាញយក។}\\[3pt]
+3.\allowbreak{} jupyter notebook & Launch the notebook server from that directory.\par \KH{បើក} Jupyter Notebook \KH{ពី} Folder \KH{នោះ។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\node[panel,text width=50mm] (r) {pydata-book/};
+\node[panel,below left=10mm and 16mm of r,text width=31mm] (n) {ch02.ipynb\\... ch13.ipynb};
+\node[panel,below=10mm of r,text width=31mm] (d) {datasets/};
+\node[panel,below right=10mm and 16mm of r,text width=31mm] (e) {examples/\\README.md};
+\foreach \x in {n,d,e}{\draw[flow](r)--(\x);}
+\end{tikzpicture}\par\smallskip{\small\itshape Simplified example repository structure.}\par{\small \KH{រចនាសម្ព័ន្ធ} Folder \KH{សម្រាប់ឯកសារអនុវត្ត។}}\end{minipage}\end{center}
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 27} {\bfseries\color{navy}Check the current working directory}\par
+\begin{lstlisting}[language=Python]
+import os
+print(os.getcwd())
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import os & Import Python’s operating system module.\par \KH{នាំចូល} Module os \KH{សម្រាប់ធ្វើការជាមួយប្រព័ន្ធប្រតិបត្តិការ។}\\[3pt]
+2.\allowbreak{} print(os.\allowbreak{}getcwd()) & Get and display the current working directory.\par \KH{បង្ហាញទីតាំង} Folder \KH{បច្ចុប្បន្ន។}\\[3pt]
+\bottomrule\end{longtable}
+If a relative path points to a file outside the current working directory, you may receive FileNotFoundError. Verify the directory and spelling before modifying code or downloading again.\par\vspace{2pt}
+\KH{ប្រសិនបើ} Relative Path \KH{មិនត្រូវនឹង} Folder \KH{បច្ចុប្បន្ន អាចកើត} FileNotFoundError\KH{។ ត្រូវពិនិត្យទីតាំង} Folder \KH{និងឈ្មោះឯកសារឱ្យបានត្រឹមត្រូវ។}\par\medskip
+
+\subsection{Import Conventions}
+\noindent{\color{tealDark}\bfseries \KH{ទម្លាប់} Import Libraries}\par\smallskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 28} {\bfseries\color{navy}Standard aliases}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels as sm
+print(np.arange(5))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+[0 1 2 3 4]
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Use the conventional name np for NumPy.\par \KH{ប្រើឈ្មោះខ្លី} np \KH{សម្រាប់} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} import pandas as pd & Use pd for pandas.\par \KH{ប្រើឈ្មោះខ្លី} pd \KH{សម្រាប់} pandas\KH{។}\\[3pt]
+3.\allowbreak{} import matplotlib.\allowbreak{}pyplot as plt & Use plt for matplotlib.pyplot.\par \KH{ប្រើឈ្មោះខ្លី} plt \KH{សម្រាប់} pyplot\KH{។}\\[3pt]
+4.\allowbreak{} import seaborn as sns & Use sns for seaborn.\par \KH{ប្រើឈ្មោះខ្លី} sns \KH{សម្រាប់} seaborn\KH{។}\\[3pt]
+5.\allowbreak{} import statsmodels as sm & Use sm for the statsmodels package; models often use statsmodels.api.\par \KH{ប្រើ} sm \KH{សម្រាប់} statsmodels\KH{។ គំរូជាច្រើនប្រើ} statsmodels.api\KH{។}\\[3pt]
+6.\allowbreak{} print(np.\allowbreak{}arange(5)) & Generate integers from 0 to 4 and print the array.\par \KH{បង្កើតចំនួនគត់ពី} 0 \KH{ដល់} 4 \KH{ហើយបង្ហាញអារេ។}\\[3pt]
+\bottomrule\end{longtable}
+Avoid wildcard imports such as from numpy import *. They add many names to the namespace and may hide which library provides a function or overwrite existing names. Aliases or explicit imports are easier to maintain.\par\vspace{2pt}
+\KH{ជៀសវាង} Wildcard Import \KH{ដូចជា} from numpy import * \KH{ព្រោះវានាំចូលឈ្មោះច្រើនក្នុង} Namespace \KH{អាចប៉ះទង្គិចឈ្មោះ និងពិបាកដឹង} Function \KH{មកពី} Library \KH{ណា។ ប្រើ} Alias \KH{ឬ} Import \KH{ជាក់លាក់ងាយថែទាំជាង។}\par\medskip
+
+\clearpage\section*{Practical Mini Project}\addcontentsline{toc}{section}{Practical Mini Project}
+\noindent\textbf{Student Examination Data Analysis}\par\KH{គម្រោងវិភាគពិន្ទុប្រឡងសិស្ស}\par\smallskip
+Given six records including one exact duplicate and one missing score, demonstrate cleaning, summary statistics, group means and visualization. These data are fictional.\par\vspace{2pt}
+\KH{មានកំណត់ត្រាសិស្សប្រាំមួយ ដែលមានកំណត់ត្រាស្ទួនមួយ និងពិន្ទុបាត់មួយ។ អនុវត្តការសម្អាត គណនាស្ថិតិសង្ខេប មធ្យមភាគតាមក្រុម និងបង្ហាញក្រាប។ ទិន្នន័យនេះជាឧទាហរណ៍បង្កើតឡើង។}\par\medskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Example 29} {\bfseries\color{navy}Complete student-data workflow}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import matplotlib.pyplot as plt
+data = {"Name": ["Dara", "Sokha", "Bopha", "Vanna", "Dara", "Ravy"],
+        "Class": ["A", "A", "B", "B", "A", "B"],
+        "Score": [85, 90, 75, None, 85, 95]}
+df = pd.DataFrame(data)
+df = df.drop_duplicates()
+df = df.dropna(subset=["Score"])
+mean = df["Score"].mean()
+median = df["Score"].median()
+maximum = df["Score"].max()
+minimum = df["Score"].min()
+class_average = df.groupby("Class")["Score"].mean()
+print(mean, median, maximum, minimum)
+print(class_average)
+plt.bar(df["Name"], df["Score"])
+plt.ylim(0, 100)
+plt.title("Student Examination Scores")
+plt.xlabel("Student")
+plt.ylabel("Score")
+plt.show()
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+86.25 87.5 95.0 75.0
+Class
+A    87.5
+B    85.0
+Name: Score, dtype: float64
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas for data preparation.\par \KH{នាំចូល} pandas \KH{សម្រាប់រៀបចំទិន្នន័យ។}\\[3pt]
+2.\allowbreak{} import matplotlib.\allowbreak{}pyplot as plt & Import pyplot for plotting.\par \KH{នាំចូល} pyplot \KH{សម្រាប់គូសក្រាប។}\\[3pt]
+3.\allowbreak{} data = \{"Name": ["Dara",\allowbreak{} "Sokha",\allowbreak{} "Bopha",\allowbreak{} "Vanna",\allowbreak{} "Dara",\allowbreak{} "Ravy"],\allowbreak{} & Start a dictionary of six names.\par \KH{ចាប់ផ្តើមបង្កើត} Dictionary \KH{ដែលមានឈ្មោះសិស្សប្រាំមួយ។}\\[3pt]
+4.\allowbreak{} "Class": ["A",\allowbreak{} "A",\allowbreak{} "B",\allowbreak{} "B",\allowbreak{} "A",\allowbreak{} "B"],\allowbreak{} & Associate each record with a class.\par \KH{ភ្ជាប់កំណត់ត្រានីមួយៗជាមួយឈ្មោះថ្នាក់។}\\[3pt]
+5.\allowbreak{} "Score": [85,\allowbreak{} 90,\allowbreak{} 75,\allowbreak{} None,\allowbreak{} 85,\allowbreak{} 95]\} & Enter the scores; None marks a missing score.\par \KH{ផ្តល់ពិន្ទុ។} None \KH{សម្គាល់ទិន្នន័យបាត់។}\\[3pt]
+6.\allowbreak{} df = pd.\allowbreak{}DataFrame(data) & Convert the dictionary into a table.\par \KH{បម្លែង} Dictionary \KH{ទៅជា} DataFrame\KH{។}\\[3pt]
+7.\allowbreak{} df = df.\allowbreak{}drop\_duplicates() & Remove identical rows (one Dara record).\par \KH{លុបជួរដេកស្ទួន ដូចជាកំណត់ត្រា} Dara \KH{មួយ។}\\[3pt]
+8.\allowbreak{} df = df.\allowbreak{}dropna(subset=["Score"]) & Remove records with missing Score for this toy example.\par \KH{លុបកំណត់ត្រាដែល} Score \KH{បាត់សម្រាប់ឧទាហរណ៍នេះ។}\\[3pt]
+9.\allowbreak{} mean = df["Score"].\allowbreak{}mean() & Compute the mean of retained scores.\par \KH{គណនាមធ្យមភាគពិន្ទុដែលនៅសល់។}\\[3pt]
+10.\allowbreak{} median = df["Score"].\allowbreak{}median() & Compute the middle-value summary.\par \KH{គណនាមេដ្យាននៃពិន្ទុ។}\\[3pt]
+11.\allowbreak{} maximum = df["Score"].\allowbreak{}max() & Find the largest score.\par \KH{រកពិន្ទុខ្ពស់បំផុត។}\\[3pt]
+12.\allowbreak{} minimum = df["Score"].\allowbreak{}min() & Find the smallest score.\par \KH{រកពិន្ទុទាបបំផុត។}\\[3pt]
+13.\allowbreak{} class\_average = df.\allowbreak{}groupby("Class")["Score"].\allowbreak{}mean() & Compute a separate mean for each class.\par \KH{គណនាមធ្យមភាគពិន្ទុតាមថ្នាក់នីមួយៗ។}\\[3pt]
+14.\allowbreak{} print(mean,\allowbreak{} median,\allowbreak{} maximum,\allowbreak{} minimum) & Print four descriptive statistics.\par \KH{បង្ហាញស្ថិតិសង្ខេបទាំងបួន។}\\[3pt]
+15.\allowbreak{} print(class\_average) & Display class-level means.\par \KH{បង្ហាញមធ្យមភាគតាមថ្នាក់។}\\[3pt]
+16.\allowbreak{} plt.\allowbreak{}bar(df["Name"],\allowbreak{} df["Score"]) & Draw one bar per student.\par \KH{គូសសសរមួយសម្រាប់សិស្សនីមួយៗ។}\\[3pt]
+17.\allowbreak{} plt.\allowbreak{}ylim(0,\allowbreak{} 100) & Set the vertical axis to the full range of scores.\par \KH{កំណត់អ័ក្សឈរពី} 0 \KH{ដល់} 100\KH{។}\\[3pt]
+18.\allowbreak{} plt.\allowbreak{}title("Student Examination Scores") & Set the chart title.\par \KH{ដាក់ចំណងជើងក្រាប។}\\[3pt]
+19.\allowbreak{} plt.\allowbreak{}xlabel("Student") & Label the horizontal axis.\par \KH{ដាក់ឈ្មោះអ័ក្សដេក។}\\[3pt]
+20.\allowbreak{} plt.\allowbreak{}ylabel("Score") & Label the vertical axis.\par \KH{ដាក់ឈ្មោះអ័ក្សឈរ។}\\[3pt]
+21.\allowbreak{} plt.\allowbreak{}show() & Display the chart.\par \KH{បង្ហាញក្រាប។}\\[3pt]
+\bottomrule\end{longtable}
+\[\bar{x}=\frac{85+90+75+95}{4}=86.25,\qquad \tilde{x}=\frac{85+90}{2}=87.5.\]
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=12cm,height=5.3cm,ybar,bar width=20pt,ymin=0,ymax=100,xtick={1,2,3,4},xticklabels={Dara,Sokha,Bopha,Ravy},ylabel=Score,axis lines=left,ymajorgrids,nodes near coords]
+\addplot[fill=tealDark!60,draw=tealDark] coordinates{(1,85)(2,90)(3,75)(4,95)};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Cleaned student scores.}\par{\small \KH{ពិន្ទុសិស្សបន្ទាប់ពីសម្អាតទិន្នន័យ។}}\end{minipage}\end{center}
+\begin{center}\begin{minipage}{\linewidth}\centering\begin{tikzpicture}
+\begin{axis}[width=9cm,height=4.8cm,ybar,bar width=23pt,ymin=0,ymax=100,xtick={1,2},xticklabels={Class A,Class B},ylabel=Average,axis lines=left,ymajorgrids,nodes near coords]
+\addplot[fill=navy!48,draw=navy] coordinates{(1,87.5)(2,85)};
+\end{axis}
+\end{tikzpicture}\par\smallskip{\small\itshape Class-level mean comparison.}\par{\small \KH{ប្រៀបធៀបមធ្យមភាគតាមថ្នាក់។}}\end{minipage}\end{center}
+In this tiny dataset, Class A has a mean 2.5 points higher than Class B. This is descriptive analysis, not proof of a population-level difference. Missing observations and selection bias can affect the result.\par\vspace{2pt}
+\KH{ក្នុងទិន្នន័យតូចនេះ ថ្នាក់} A \KH{មានមធ្យមភាគខ្ពស់ជាងថ្នាក់} B \KH{ចំនួន} 2.5 \KH{ពិន្ទុ។ នេះគ្រាន់តែជាការវិភាគពណ៌នា មិនមែនភស្តុតាងសម្រាប់សន្និដ្ឋានទៅលើសិស្សទាំងអស់ទេ។ ទិន្នន័យបាត់ និងភាពលម្អៀងអាចប៉ះពាល់លទ្ធផល។}\par\medskip
+
+\clearpage\section*{Review and practice}\addcontentsline{toc}{section}{Review and practice}
+\noindent\textbf{Which tool should I use?}\par\KH{តើពេលណាត្រូវប្រើ} Library \KH{មួយណា}?\par\smallskip
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule\rowcolor{navy!10} Concept / Code & Meaning / Explanation\\\midrule\endhead
+Arrays, matrix, mean & NumPy: np.array(), np.mean().\par \KH{ប្រើ} NumPy \KH{សម្រាប់អារេ និងគណនាលេខ។}\\[3pt]
+CSV, tables, cleaning & pandas: read\_csv(), dropna(), merge().\par \KH{ប្រើ} pandas \KH{សម្រាប់អានឯកសារ សម្អាត និងភ្ជាប់តារាង។}\\[3pt]
+Charts & matplotlib or seaborn.\par \KH{ប្រើ} matplotlib \KH{ឬ} seaborn\KH{។}\\[3pt]
+Probability / integral & SciPy: stats, integrate.\par \KH{ប្រើ} SciPy \KH{សម្រាប់ប្រូបាប និងអាំងតេក្រាល។}\\[3pt]
+Prediction & scikit-learn.\par \KH{ប្រើ} scikit-learn \KH{សម្រាប់ព្យាករណ៍។}\\[3pt]
+Inference & statsmodels, scipy.stats.\par \KH{ប្រើ} statsmodels \KH{និង} scipy.stats \KH{សម្រាប់ការសន្និដ្ឋានស្ថិតិ។}\\[3pt]
+Interactive notes & Jupyter / IPython.\par \KH{ប្រើ} Jupyter \KH{ឬ} IPython \KH{សម្រាប់សាកល្បងកូដ។}\\[3pt]
+\bottomrule\end{longtable}
+\subsection{Concept check: 20 questions with answers}
+\noindent{\color{tealDark}\bfseries \KH{សំណួររំឭកមេរៀន ២០ ជាមួយចម្លើយ}}\par\smallskip
+
+\begin{enumerate}[hexa1]
+\item \textbf{What is the primary focus of the book?}\par \KH{តើសៀវភៅផ្តោតសំខាន់លើអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} Python programming and data-analysis tools.\par Python Programming \KH{និងឧបករណ៍វិភាគទិន្នន័យ។}\par\smallskip
+\item \textbf{Give one example of structured data.}\par \KH{ឱ្យឧទាហរណ៍ទិន្នន័យមានរចនាសម្ព័ន្ធមួយ។}\par \textcolor{tealDark}{\textbf{Answer:}} A CSV table.\par \KH{តារាង} CSV\KH{។}\par\smallskip
+\item \textbf{What is data wrangling?}\par \KH{តើ} Data Wrangling \KH{ជាអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} Preparing and transforming data for analysis.\par \KH{រៀបចំ និងបម្លែងទិន្នន័យសម្រាប់វិភាគ។}\par\smallskip
+\item \textbf{What does Python as glue mean?}\par \KH{តើ} Python as Glue \KH{មានន័យអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} Connecting software components, including native libraries.\par \KH{ភ្ជាប់ផ្នែកកម្មវិធី និង} Libraries Native\KH{។}\par\smallskip
+\item \textbf{What is the two-language problem?}\par \KH{តើបញ្ហាភាសាពីរមានន័យដូចម្តេច}?\par \textcolor{tealDark}{\textbf{Answer:}} Using separate research and production languages, requiring translation.\par \KH{ប្រើភាសាផ្សេងគ្នាសម្រាប់ស្រាវជ្រាវ និង} Production \KH{ដែលត្រូវសរសេរកូដឡើងវិញ។}\par\smallskip
+\item \textbf{How can the GIL limit CPU-bound threading?}\par \KH{តើ} GIL \KH{អាចកំណត់} CPU-bound Threading \KH{ដូចម្តេច}?\par \textcolor{tealDark}{\textbf{Answer:}} Traditional GIL-enabled CPython runs Python bytecode in only one thread at a time per interpreter.\par CPython \KH{ដែលប្រើ} GIL \KH{ដំណើរការ} Bytecode \KH{ក្នុង} Thread \KH{មួយក្នុងពេលតែមួយ។}\par\smallskip
+\item \textbf{Which library provides ndarray?}\par \KH{តើ} Library \KH{ណាផ្តល់} ndarray?\par \textcolor{tealDark}{\textbf{Answer:}} NumPy.\par NumPy\KH{។}\par\smallskip
+\item \textbf{What is the shape of an array with 2 rows and 3 columns?}\par \KH{តើអារេជួរដេកពីរ ជួរឈរបី មាន} Shape \KH{ប៉ុន្មាន}?\par \textcolor{tealDark}{\textbf{Answer:}} (2, 3).\par \KH{ទំហំគឺ} (2, 3)\KH{។}\par\smallskip
+\item \textbf{Which pandas object is one-dimensional?}\par \KH{តើ} Object \KH{ណារបស់} pandas \KH{មានវិមាត្រមួយ}?\par \textcolor{tealDark}{\textbf{Answer:}} Series.\par Series\KH{។}\par\smallskip
+\item \textbf{What does alignment use?}\par \KH{តើ} Data Alignment \KH{ប្រើអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} Index labels.\par \KH{ឈ្មោះ} Index\KH{។}\par\smallskip
+\item \textbf{Which tool creates plots?}\par \KH{តើឧបករណ៍ណាគូសក្រាប}?\par \textcolor{tealDark}{\textbf{Answer:}} Matplotlib.\par Matplotlib\KH{។}\par\smallskip
+\item \textbf{Which plot displays numerical frequencies?}\par \KH{តើក្រាបណាបង្ហាញប្រេកង់ទិន្នន័យលេខ}?\par \textcolor{tealDark}{\textbf{Answer:}} Histogram.\par Histogram\KH{។}\par\smallskip
+\item \textbf{Which SciPy module integrates functions?}\par \KH{តើ} Module \KH{ណាគណនាអាំងតេក្រាល}?\par \textcolor{tealDark}{\textbf{Answer:}} scipy.integrate.\par scipy.integrate\KH{។}\par\smallskip
+\item \textbf{What predicts categories?}\par \KH{តើវិធីណាព្យាករណ៍ប្រភេទ}?\par \textcolor{tealDark}{\textbf{Answer:}} Classification.\par Classification\KH{។}\par\smallskip
+\item \textbf{What groups unlabeled data?}\par \KH{តើវិធីណាបែងចែកទិន្នន័យគ្មាន} Label?\par \textcolor{tealDark}{\textbf{Answer:}} Clustering.\par Clustering\KH{។}\par\smallskip
+\item \textbf{Which library focuses on statistical inference?}\par \KH{តើ} Library \KH{ណាផ្តោតលើការសន្និដ្ឋានស្ថិតិ}?\par \textcolor{tealDark}{\textbf{Answer:}} statsmodels.\par statsmodels\KH{។}\par\smallskip
+\item \textbf{How do you activate a conda environment?}\par \KH{តើចូល} Conda Environment \KH{ដូចម្តេច}?\par \textcolor{tealDark}{\textbf{Answer:}} conda activate pydata-book.\par \KH{ប្រើ} conda activate pydata-book\KH{។}\par\smallskip
+\item \textbf{What file extension does Jupyter Notebook use?}\par \KH{តើ} File Extension \KH{របស់} Notebook \KH{ជាអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} .ipynb.\par \KH{ប្រើ} .ipynb\KH{។}\par\smallskip
+\item \textbf{What is the standard alias for pandas?}\par \KH{តើឈ្មោះខ្លីស្តង់ដាររបស់} pandas \KH{ជាអ្វី}?\par \textcolor{tealDark}{\textbf{Answer:}} pd.\par pd\KH{។}\par\smallskip
+\item \textbf{Which method trains a scikit-learn model?}\par \KH{តើ} Method \KH{ណាបង្រៀន} Model?\par \textcolor{tealDark}{\textbf{Answer:}} fit().\par fit()\KH{។}\par\smallskip
+\end{enumerate}
+\subsection{Coding exercises and worked solutions}
+\noindent{\color{tealDark}\bfseries \KH{លំហាត់កូដ និងដំណោះស្រាយ}}\par\smallskip
+
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Exercise 1} {\bfseries\color{navy}Compute mean, range and population variance}\par
+\begin{lstlisting}[language=Python]
+import numpy as np
+x = np.array([70, 80, 90])
+print(np.mean(x))
+print(np.max(x) - np.min(x))
+print(round(np.var(x), 2))
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+80.0
+20
+66.67
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import numpy as np & Import NumPy.\par \KH{នាំចូល} NumPy\KH{។}\\[3pt]
+2.\allowbreak{} x = np.\allowbreak{}array([70,\allowbreak{} 80,\allowbreak{} 90]) & Create three marks.\par \KH{បង្កើតអារេពិន្ទុបី។}\\[3pt]
+3.\allowbreak{} print(np.\allowbreak{}mean(x)) & Compute the arithmetic mean.\par \KH{គណនាមធ្យមភាគ។}\\[3pt]
+4.\allowbreak{} print(np.\allowbreak{}max(x) - np.\allowbreak{}min(x)) & Subtract the minimum from the maximum.\par \KH{ដកពិន្ទុទាបបំផុតពីពិន្ទុខ្ពស់បំផុត។}\\[3pt]
+5.\allowbreak{} print(round(np.\allowbreak{}var(x),\allowbreak{} 2)) & Calculate population variance and round to two decimals.\par \KH{គណនាវ៉ារ្យ៉ង់សាកល ហើយបង្គត់ពីរខ្ទង់។}\\[3pt]
+\bottomrule\end{longtable}
+\[\sigma^2=\frac{(70-80)^2+(80-80)^2+(90-80)^2}{3}=\frac{200}{3}\approx66.67.\]
+\par\Needspace{5\baselineskip}\medskip\noindent\StudyLabel{Exercise 2} {\bfseries\color{navy}Remove duplicates and calculate a mean}\par
+\begin{lstlisting}[language=Python]
+import pandas as pd
+df = pd.DataFrame({"Score": [80, 90, 80, None]})
+clean = df.drop_duplicates().dropna()
+print(clean["Score"].mean())
+\end{lstlisting}
+\par\Needspace{3\baselineskip}\noindent\textbf{Expected output / \KH{លទ្ធផលរំពឹងទុក}}
+\begin{lstlisting}[style=output]
+85.0
+\end{lstlisting}
+\par\Needspace{5\baselineskip}\noindent\textbf{Line-by-line explanation / \KH{ពន្យល់កូដមួយបន្ទាត់ម្តងៗ}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule\rowcolor{navy!10} Line / Code & English then Khmer\\\midrule\endhead
+1.\allowbreak{} import pandas as pd & Import pandas.\par \KH{នាំចូល} pandas\KH{។}\\[3pt]
+2.\allowbreak{} df = pd.\allowbreak{}DataFrame(\{"Score": [80,\allowbreak{} 90,\allowbreak{} 80,\allowbreak{} None]\}) & Create an example table with one duplicate and one missing value.\par \KH{បង្កើតតារាងពិន្ទុដែលមានតម្លៃស្ទួន និងបាត់មួយ។}\\[3pt]
+3.\allowbreak{} clean = df.\allowbreak{}drop\_duplicates().\allowbreak{}dropna() & Assume duplicate scores are duplicate records for this exercise; remove them and missing data.\par \KH{សន្មត់ថាពិន្ទុស្ទួនគឺជាកំណត់ត្រាស្ទួនសម្រាប់លំហាត់នេះ រួចលុបវា និងទិន្នន័យបាត់។}\\[3pt]
+4.\allowbreak{} print(clean["Score"].\allowbreak{}mean()) & Calculate the mean of 80 and 90.\par \KH{គណនាមធ្យមពិន្ទុ} 80 \KH{និង} 90\KH{។}\\[3pt]
+\bottomrule\end{longtable}
+\begin{studybox}
+In real data, identical scores may belong to different students. Use a valid unique identifier before removing records.\par\vspace{2pt}
+\KH{ក្នុងទិន្នន័យពិត សិស្សផ្សេងគ្នាអាចមានពិន្ទុដូចគ្នា។ ត្រូវប្រើ} ID \KH{ត្រឹមត្រូវមុនលុបកំណត់ត្រា។}\par\medskip
+
+\end{studybox}
+\section*{Reference}\addcontentsline{toc}{section}{Reference}
+McKinney, Wes. Python for Data Analysis: Data Wrangling with pandas, NumPy, and Jupyter, Third Edition, O’Reilly Media, 2022, Chapter 1, pp. 1–16 (uploaded PDF pages 19–34). The guide paraphrases the concepts and supplies new code, diagrams and practice data.\par\vspace{2pt}
+\KH{ឯកសារយោង} Wes McKinney \KH{សៀវភៅ} Python for Data Analysis \KH{ជំនាន់ទី} 3 \KH{ឆ្នាំ} 2022 \KH{ជំពូកទី} 1 \KH{ទំព័រ} 1 \KH{ដល់} 16 (PDF \KH{ទំព័រ} 19 \KH{ដល់} 34)\KH{។ ឯកសារជំនួយនេះពន្យល់ឡើងវិញ និងបន្ថែមកូដ រូបភាព និងទិន្នន័យអនុវត្ត។}\par\medskip
+
+\end{document}

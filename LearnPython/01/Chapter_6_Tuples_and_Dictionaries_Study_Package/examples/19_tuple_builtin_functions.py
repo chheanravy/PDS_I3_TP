@@ -1,0 +1,10 @@
+"""6.1.8 Built-In Tuple Functions — len(), max(), min() and tuple()."""
+subjects = ("physics", "chemistry", "mathematics")
+marks = (10, 20, 30, 40, 50)
+print("Length of subjects:", len(subjects))
+print("Length of marks:", len(marks))
+print("Maximum subject alphabetically:", max(subjects))
+print("Minimum subject alphabetically:", min(subjects))
+print("Maximum mark:", max(marks))
+print("Minimum mark:", min(marks))
+print("Convert list to tuple:", tuple([1, 2, 3]))
